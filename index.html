@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Rider Stretch</title>
+<meta name="claude:search" content="App di stretching e mobilità per sport da tavola (snowboard, surf, skate, wakeboard) e palestra, con scheda settimanale, percorso a blocchi e timer guidato. Si sceglie quanto tempo dedicare, si segna se ci si è allenati e si segue la sessione del giorno con figure animate che mostrano ogni esercizio, anche quando a metà tempo cambia posizione. Grafica scura con montagne e onde e un pass settimanale da timbrare, simile a un coach di mobilità o a un'app di allenamento.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f2430">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -353,7 +354,7 @@ details.more[open] summary::before{transform:rotate(45deg)}
   --accent:#ff6a35; --accent-ink:#1b0b04; --accent-soft:#4a2213; --accent-text:#ff9a72; --sea:#3cc8c9; --sea-soft:#0f3a3e;
   --sk-skin:#dce8ee; --sk-top:#3cc8c9; --sk-bottom:#8fb0c6; --sk-shoe:#ff7a45; --fig-far:#5a7888;
   --fx-mat:rgba(255,255,255,.07);--fx-wall:rgba(255,255,255,.05);--fx-wall-line:rgba(255,255,255,.15);--fx-shadow:rgba(0,0,0,.4);--fx-halo:#11252f;
-  background:#08151c;color:var(--ink);transition:background .4s}
+  background:#08151c;color:var(--ink);transition:background .4s;-webkit-text-size-adjust:none;text-size-adjust:none}
 .player.ph-prep{background:radial-gradient(130% 70% at 50% 0%,#3d1d10 0%,#08151c 72%)}
 .player.ph-hold{background:radial-gradient(130% 70% at 50% 0%,#0b4247 0%,#08151c 72%)}
 .player.ph-done{background:radial-gradient(130% 70% at 50% 30%,#0b4247 0%,#08151c 75%)}
@@ -365,30 +366,101 @@ details.more[open] summary::before{transform:rotate(45deg)}
 .iconbtn[aria-pressed="false"]{color:var(--ink-2)}
 .pl-bar{height:5px;background:var(--surface-2);margin:0 16px;border-radius:3px;overflow:hidden}
 .pl-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s linear}
-.pl-main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 16px 18px;width:100%;max-width:560px;margin:0 auto}
-.pl-fig{width:min(100%, calc(30vh * 1.43));background:rgba(255,255,255,.045);border-radius:20px;border:1px solid var(--line);overflow:hidden;flex:none}
+.pl-main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 16px 18px;width:100%;max-width:560px;margin:0 auto}
+.pl-main > *{flex-shrink:0}
+/* Il disegno prende lo spazio che resta (fino al 34% dello schermo) e si rimpicciolisce per primo: nome, timer e comandi restano sempre interi e visibili */
+.pl-main > .pl-fig{flex:0 1 auto;min-height:104px;max-height:min(34vh, 330px);width:100%;max-width:480px;background:rgba(255,255,255,.045);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.pl-fig .fig{height:100%}
 .pl-phase{font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.16em;text-transform:uppercase;padding:4px 14px;border-radius:9px;margin-top:4px}
 .pl-phase.prep{background:var(--accent-soft);color:var(--accent-text)}
 .pl-phase.hold{background:var(--sea-soft);color:var(--sea)}
-.pl-name{font-size:32px;font-weight:800;text-transform:uppercase;text-align:center}
+.pl-name{position:relative;z-index:1;max-width:100%;font-size:32px;font-weight:800;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;hyphens:auto}
 .pl-side{font-weight:600;color:var(--ink-2);text-align:center;min-height:1.45em;font-size:15px}
-.pl-ring{position:relative;width:min(46vw, 22vh, 200px);aspect-ratio:1;flex:none}
+.pl-ring{position:relative;width:min(44vw, 20vh, 196px);aspect-ratio:1;flex:none}
 .pl-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .pl-ring .trk{fill:none;stroke:var(--surface-2);stroke-width:9}
 .pl-ring .prg{fill:none;stroke:var(--sea);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .15s linear;filter:drop-shadow(0 0 6px rgba(60,200,201,.45))}
 .pl-ring.prep .prg{stroke:var(--accent);filter:drop-shadow(0 0 6px rgba(255,106,53,.45))}
-.pl-time{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:clamp(46px,14vw,76px);font-variant-numeric:tabular-nums;line-height:1}
+.pl-time{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:clamp(44px,min(13vw,7.4vh),74px);font-variant-numeric:tabular-nums;line-height:1}
 .pl-cue{text-align:center;font-size:17px;max-width:36ch;min-height:2.9em}
 .pl-ctrls{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0}
 .pl-play{width:76px;height:76px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none;box-shadow:0 8px 24px rgba(255,106,53,.35)}
 .pl-play svg{width:30px;height:30px}
 .pl-next{font-size:14px;color:var(--ink-2);text-align:center}
-.pl-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
-.pl-done .badge{width:92px;height:92px;border-radius:50%;background:var(--sea);color:#08151c;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(60,200,201,.15)}
+/* Schermi bassi (o app aperta dentro un'altra app): tutto più compatto, così comandi e nome restano visibili senza scorrere */
+@media (max-height:780px){
+  .pl-top{padding:8px 16px 8px}
+  .pl-main{gap:5px;padding-top:8px;padding-bottom:12px}
+  .pl-phase{margin-top:0;font-size:15px;padding:3px 12px}
+  .pl-side{font-size:14px}
+  .pl-ring{width:min(40vw, 18vh, 170px)}
+  .pl-cue{font-size:16px}
+  .pl-play{width:64px;height:64px}
+  .iconbtn.lg{width:50px;height:50px}
+}
+/* Fine sessione. Il pulsante non si allunga più: .btn.primary ha flex:1 e dentro una colonna riempiva tutto lo schermo */
+.pl-done{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 20px 28px;text-align:center}
+.pl-done > *{flex:none}
+.pl-done .badge{width:92px;height:92px;border-radius:50%;background:var(--sea);color:#08151c;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(60,200,201,.15);animation:stamp .6s cubic-bezier(.2,1.5,.45,1) both}
 .pl-done .badge svg{width:48px;height:48px}
-.pl-done h2{font-size:40px;text-transform:uppercase;font-weight:800}
+.pl-done h2{font-size:clamp(30px,9vw,40px);text-transform:uppercase;font-weight:800}
 .pl-done p{color:var(--ink-2);max-width:34ch}
-.pl-done .btn{min-width:220px}
+.pl-done .btn.primary{flex:none;width:100%;max-width:300px;min-height:54px}
+.done-stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;width:100%;max-width:340px}
+.done-stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 6px 9px}
+.done-stats b{display:block;font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.done-stats b small{font-size:18px;color:var(--ink-2)}
+.done-stats span{display:block;margin-top:3px;font-size:12px;color:var(--ink-2)}
+.done-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:340px}
+.done-week span{display:grid;justify-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--ink-2)}
+.done-week i{width:32px;height:32px;border-radius:50%;border:1.5px dashed var(--surface-3);display:grid;place-items:center;color:#08151c;font-style:normal}
+.done-week .ok i{background:var(--sea);border:0}
+.done-week .now{color:var(--ink)}
+.done-week .now i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--sea);animation:stamp .6s .25s cubic-bezier(.2,1.5,.45,1) both}
+.done-week .off i{border:0;color:var(--ink-2)}
+.done-week svg{width:15px;height:15px}
+.pl-done .done-next{font-size:15px;color:var(--ink)}
+.pl-done .done-next b{color:var(--sea)}
+@keyframes stamp{0%{transform:scale(.3) rotate(-14deg);opacity:0}65%{transform:scale(1.1) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
+
+/* Esercizi che cambiano a metà tempo: le due posizioni sul disegno del timer */
+.pl-parts{display:flex;justify-content:center;align-items:center;gap:6px;max-width:100%}
+.pl-parts span{display:inline-flex;align-items:center;gap:5px;min-width:0;padding:3px 10px 3px 4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-parts span i{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--surface-2);color:var(--ink)}
+.pl-parts span.on{color:var(--ink);border-color:var(--sea);background:var(--sea-soft)}
+.pl-parts span.on i{background:var(--sea);color:#08151c}
+.pl-parts b{flex:none;color:var(--ink-2);font-weight:700}
+.pl-parts span.go{animation:partgo .9s ease 3}
+@keyframes partgo{50%{box-shadow:0 0 0 5px rgba(60,200,201,.4)}}
+.pl-phase.change{background:var(--accent);color:var(--accent-ink);animation:phchange .5s ease}
+@keyframes phchange{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:none}}
+.pl-phase.push{background:#f5a400;color:#1b1200}
+.pl-ring .tick{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.fig.swap{animation:figswap .45s ease-out}
+@keyframes figswap{from{opacity:.15}}
+/* Scheda: scegli quale metà guardare */
+.sheet-fig.two{padding-bottom:54px}
+.ph-tabs{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);max-width:calc(100% - 20px)}
+.ph-tabs button{display:inline-flex;align-items:center;gap:6px;min-width:0;min-height:36px;padding:5px 12px 5px 5px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-tabs button i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--surface-2);color:var(--ink)}
+.ph-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.ph-tabs button[aria-pressed="true"] i{background:var(--accent);color:var(--accent-ink)}
+.halfbox{background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-weight:600}
+.halfbox span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);font-weight:700;margin-bottom:2px}
+/* Oggi: allenamento e postura */
+.today{display:grid;gap:10px;margin-top:14px;padding:12px;border-radius:14px;background:var(--surface-2)}
+.today-q{font-weight:700;font-size:15px}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.today .chip{background:var(--surface)}
+.today .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.today .chip .ic{width:15px;height:15px}
+.tsub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.chip.sm{padding:5px 11px;font-size:13px}
+.today .switch{padding-top:10px;border-top:1px dashed var(--surface-3)}
+.dose-post{color:var(--violet);font-weight:700}
+.code.tr{display:inline-flex;align-items:center;gap:1px;padding:1px 4px}
+.code .ic{width:13px;height:13px}
+.exgroup{padding:10px 16px 2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
 
 /* Illustrazioni: manichino 3D */
 .fig{display:block;width:100%;height:auto}
@@ -405,6 +477,12 @@ details.more[open] summary::before{transform:rotate(45deg)}
 .f3 .c-top{fill:var(--fx-top)}.f3 .c-top2{fill:var(--fx-top2)}
 .f3 .c-sho{fill:var(--fx-sho)}.f3 .c-sho2{fill:var(--fx-sho2)}
 .f3 .c-shoe{fill:var(--fx-shoe)}.f3 .c-shoe2{fill:var(--fx-shoe2)}
+.f3 .c-palm,.f3 .c-palm2{fill:#c9805f;opacity:.55}
+.f3 .push .puo{fill:none;stroke:var(--fx-halo);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.f3 .push .pu{fill:none;stroke:#f5a400;stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.f3 .push .puh{fill:#f5a400;stroke:#f5a400;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.f3 .push{animation:pushp .8s ease-in-out infinite alternate}
+@keyframes pushp{from{opacity:.65}to{opacity:1}}
 .f3 .c-hair,.f3 .c-hair2{fill:var(--fx-hair)}
 .f3 .c-eye{fill:var(--fx-line)}
 .f3 .c-prop{fill:var(--fx-prop)}.f3 .c-propt{fill:var(--fx-propt)}.f3 .c-propd{fill:var(--fx-propd)}
@@ -559,6 +637,9 @@ details.more[open] summary::before{transform:rotate(45deg)}
           <h3>Come usarla</h3>
           <p>Scegli giorni, minuti e durata di ogni esercizio: la sessione del giorno si adatta da sola. Con poco tempo restano gli esercizi più importanti, con più tempo arriva una seconda serie sulle zone chiave.</p>
           <p>Premi <b>Avvia sessione</b>: il timer ti guida con conto alla rovescia, cambio lato e segnali sonori. A fine sessione il giorno viene timbrato nel pass.</p>
+          <p><b>Ti sei allenato?</b> Segnalo nella sessione del giorno (palestra, snowboard, surf, skate o wake): la sessione parte con rullo e allungamenti per i muscoli che hai usato e toglie il rinforzo che hanno già fatto. Puoi segnarlo anche in anticipo, per esempio il sabato in tavola.</p>
+          <p><b>Postura ogni giorno</b> aggiunge a ogni sessione 3–4 esercizi a rotazione per petto, scapole, collo e core, senza doppioni con quelli già previsti.</p>
+          <p><b>Esercizi che cambiano a metà tempo</b> (polpaccio, polsi, rullo e altri): nella scheda vedi le due posizioni, nel timer il disegno cambia da solo con un segnale. Nel contrai-rilassa una freccia gialla indica dove spingere.</p>
           <div class="legend">
             <div><span class="kind statico">Statico</span><span>Raggiungi la posizione e tienila respirando lento.</span></div>
             <div><span class="kind dinamico">Dinamico</span><span>Movimento lento e continuo per tutto il tempo.</span></div>
@@ -652,10 +733,11 @@ details.more[open] summary::before{transform:rotate(45deg)}
   <div class="pl-bar"><i id="plBar"></i></div>
   <div class="pl-main" id="plMain">
     <div class="pl-fig" id="plFig"></div>
+    <div class="pl-parts" id="plParts" hidden></div>
     <div class="pl-phase prep" id="plPhase">Preparati</div>
     <h2 class="pl-name" id="plName"></h2>
     <div class="pl-side" id="plSide"></div>
-    <div class="pl-ring prep" id="plRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" id="plPrg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="pl-time" id="plTime" aria-live="off">10</div></div>
+    <div class="pl-ring prep" id="plRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" id="plPrg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/><line class="tick" id="plTick" x1="-1" y1="60" x2="17" y2="60" style="display:none"/></svg><div class="pl-time" id="plTime" aria-live="off">10</div></div>
     <p class="pl-cue" id="plCue"></p>
     <div class="pl-ctrls">
       <button class="iconbtn lg" data-act="pl-prev" aria-label="Indietro"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4.5v11L7.5 10z" fill="currentColor"/></svg></button>
@@ -669,6 +751,9 @@ details.more[open] summary::before{transform:rotate(45deg)}
     <div class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h2>Sessione completata</h2>
     <p id="plDoneTxt"></p>
+    <div class="done-stats" id="plDoneStats"></div>
+    <div class="done-week" id="plDoneWeek" aria-hidden="true" hidden></div>
+    <p class="done-next" id="plDoneNext" hidden></p>
     <button class="btn primary" data-act="pl-close">Chiudi</button>
   </div>
 </div>
@@ -796,7 +881,7 @@ var EX_LIST = [
  easier:"Ginocchio leggermente piegato e altra gamba con il piede a terra.", harder:"Porta la gamba un po' verso l'interno per la parte esterna della coscia."},
 {id:"polpaccio", name:"Polpaccio al muro", kind:"statico", sides:2, area:"gambe", equip:"Muro",
  muscles:"Gastrocnemio, soleo, tendine d'Achille", sports:["snow","skate","surf","gym"], zones:["post","cav"], sideText:"gamba {f} dietro",
- half:"Piega leggermente il ginocchio dietro, tallone sempre giù.",
+ half:"Piega leggermente il ginocchio dietro, tallone sempre giù.", parts:["Gamba dietro tesa","Ginocchio piegato"],
  why:"Polpacci elastici lasciano avanzare la tibia: posizione più bassa e reattiva sulla tavola e squat con i talloni a terra.",
  steps:["Mani al muro, una gamba dietro tesa con tallone a terra e punta dritta.","Porta il bacino in avanti finché senti tirare il polpaccio.","A metà tempo piega leggermente il ginocchio dietro tenendo il tallone giù: lavori la parte bassa (soleo)."],
  cue:"Tallone incollato a terra, punta dritta.",
@@ -818,7 +903,7 @@ var EX_LIST = [
  easier:"Ginocchia piegate o mani su un rialzo.", harder:"Gambe tese e talloni a terra mantenendo la schiena piatta."},
 {id:"talloni", name:"Seduto sui talloni", kind:"statico", sides:1, area:"gambe", equip:"Tappetino, asciugamano",
  muscles:"Tibiale anteriore, dorso del piede, fascia plantare", sports:["surf","skate","snow"], zones:["cav"],
- half:"Ora piega le dita dei piedi sotto e risiediti sui talloni.",
+ half:"Ora piega le dita dei piedi sotto e risiediti sui talloni.", parts:["Dorso dei piedi giù","Dita piegate sotto"],
  why:"Piedi e caviglie sono il tuo contatto con la tavola. Questa posizione mantiene mobili dita e caviglie, utile dopo ore negli scarponi o con le scarpe da skate.",
  steps:["In ginocchio, siediti sui talloni con il dorso dei piedi a terra.","Se tira troppo, metti un asciugamano arrotolato sotto le caviglie o usa le mani per scaricare peso.","A metà tempo piega le dita dei piedi sotto e risiediti: senti allungare la pianta."],
  cue:"Peso graduale: dosa con le mani a terra.",
@@ -938,7 +1023,7 @@ var EX_LIST = [
  easier:"Schiena e testa appoggiate al muro.", harder:"Da sdraiato, solleva la testa di un centimetro mantenendo il doppio mento."},
 {id:"polsi", name:"Polsi e avambracci", kind:"statico", sides:2, area:"collo", equip:"Nessuno",
  muscles:"Flessori ed estensori del polso", sports:["wake","skate","snow","gym","surf"], zones:[], sideText:"braccio {m}",
- half:"Gira il palmo verso il basso e porta le dita verso di te.",
+ half:"Gira il palmo verso il basso e porta le dita verso di te.", parts:["Palmo in su","Palmo in giù"],
  why:"Nel wake l'avambraccio lavora in presa per tutta la sessione; in skate e snow i polsi assorbono le cadute; in palestra la presa è ovunque.",
  steps:["Braccio teso davanti con il palmo in alto: con l'altra mano tira dolcemente le dita verso il basso.","A metà tempo gira il palmo verso il basso e porta le dita verso di te.","Gomito disteso e spalla rilassata."],
  cue:"Gomito disteso, tira piano.",
@@ -946,7 +1031,7 @@ var EX_LIST = [
  easier:"Tira con meno forza.", harder:"In quadrupedia con le dita rivolte verso le ginocchia, portando il peso indietro."},
 {id:"legswing", name:"Oscillazioni delle gambe", kind:"dinamico", sides:2, area:"pre", equip:"Un appoggio",
  muscles:"Flessori ed estensori dell'anca, adduttori, abduttori", sports:["snow","skate","surf","wake","gym"], zones:["flex","add"], sideText:"gamba {f}",
- half:"Ora girati verso l'appoggio e oscilla la gamba di lato.",
+ half:"Ora girati verso l'appoggio e oscilla la gamba di lato.", parts:["Avanti e indietro","Di lato"],
  why:"Scalda le anche in tutte le direzioni prima di salire sulla tavola, senza togliere forza come una tenuta statica lunga.",
  steps:["In piedi di fianco a un appoggio, oscilla la gamba avanti e indietro con ampiezza crescente.","A metà tempo girati verso l'appoggio e oscilla la gamba di lato, davanti all'altra.","Busto fermo, movimento controllato e mai a scatti."],
  cue:"Ampiezza progressiva, busto fermo.",
@@ -975,7 +1060,7 @@ var EX_LIST = [
  easier:"Tieniti a un supporto e scendi meno.", harder:"Scendi più in basso e fermati 2 secondi per lato."},
 {id:"rotazioni", name:"Rotazioni del busto", kind:"dinamico", sides:1, area:"pre", equip:"Nessuno",
  muscles:"Colonna toracica, spalle", sports:["snow","surf","skate","wake"], zones:["col"],
- half:"Ora fai cerchi ampi con le braccia, avanti e poi indietro.",
+ half:"Ora fai cerchi ampi con le braccia, avanti e poi indietro.", parts:["Ruota il busto","Cerchi di braccia"],
  why:"Prepara la rotazione di busto e spalle per curve, cutback e pumping.",
  steps:["Piedi alla larghezza delle anche, ginocchia morbide.","Ruota busto e braccia da un lato all'altro lasciando le braccia libere come un pendolo.","A metà tempo passa a cerchi ampi con le braccia, avanti e poi indietro."],
  cue:"Bacino morbido, ruota dal petto, braccia rilassate.",
@@ -985,7 +1070,7 @@ var EX_LIST = [
 /* Mobilità attiva: entrano nel blocco 3 del percorso */
 {id:"novanta_attivo", pose:"novanta", name:"90/90 attivo", kind:"attivazione", sides:2, area:"anche", equip:"Tappetino",
  muscles:"Rotatori dell'anca, glutei, flessori dell'anca", sports:["snow","skate","surf","wake","gym"], zones:["glu"], sideText:"gamba {f} davanti",
- half:"Ora fai il tergicristallo: ruota le ginocchia dall'altra parte senza mani e torna, piano.",
+ half:"Ora fai il tergicristallo: ruota le ginocchia dall'altra parte senza mani e torna, piano.", parts:["Solleva il ginocchio","Tergicristallo"],
  why:"Usa la mobilità guadagnata con il 90/90: sollevare la gamba dietro senza aiuto allena i rotatori dell'anca proprio nell'ampiezza che ti serve per girare la tavola e atterrare stabile.",
  steps:["Seduto in 90/90: gamba davanti ruotata in fuori, gamba dietro ruotata in dentro, busto dritto.","Mani a terra dietro di te o, se ci riesci, incrociate sul petto.","Solleva il ginocchio della gamba dietro di pochi centimetri, tieni 3 secondi e appoggia lento. Ripeti.","A metà tempo passa al tergicristallo: ruota le ginocchia dall'altra parte e torna, senza mani."],
  cue:"Busto alto: sollevi poco, ma tieni fermo 3 secondi.",
@@ -1030,7 +1115,7 @@ var EX_LIST = [
  easier:"Discesa più corta, con una mano a un appoggio.", harder:"Più profondo, oppure saltelli laterali da un piede all'altro con atterraggio tenuto 2 secondi."},
 {id:"rullo_polpacci", roller:true, name:"Polpacci sul rullo", kind:"rullo", sides:2, fixed:45, area:"rullo", equip:"Foam roller",
  muscles:"Gastrocnemio, soleo", sports:["snow","skate","surf","gym"], zones:[],
- half:"Ora ruota il piede in dentro e in fuori per prendere i lati del polpaccio.",
+ half:"Ora ruota il piede in dentro e in fuori per prendere i lati del polpaccio.", parts:["Scorri su e giù","Ruota il piede"],
  why:"Scarponi e scarpe da skate tengono il polpaccio sempre in tensione. Sciolto prima di ginocchio al muro e polpaccio al muro, lascia avanzare meglio la tibia: la dorsiflessione che ti serve sulla tavola e nello squat.",
  steps:["Seduto, un polpaccio sul rullo e mani a terra dietro di te; l'altra gamba piegata con il piede a terra.","Solleva il bacino e scorri lento dalla caviglia fino a sotto il ginocchio, poi torna.","Sui punti più duri fermati 10–20 secondi respirando.","Per più pressione accavalla l'altra gamba sopra."],
  cue:"Lento, respira, fermati sui punti duri.",
@@ -1038,7 +1123,7 @@ var EX_LIST = [
  easier:"Bacino appoggiato a terra: meno peso sul rullo.", harder:"Gambe accavallate per più pressione."},
 {id:"rullo_quad", roller:true, name:"Quadricipiti sul rullo", kind:"rullo", sides:1, fixed:60, area:"rullo", equip:"Foam roller",
  muscles:"Quadricipiti, retto femorale", sports:["snow","skate","wake","surf","gym","post"], zones:[],
- half:"Ora fermati sul punto più duro e piega e distendi il ginocchio 5 volte.",
+ half:"Ora fermati sul punto più duro e piega e distendi il ginocchio 5 volte.", parts:["Scorri su e giù","Piega il ginocchio"],
  why:"Il quadricipite lavora tantissimo nelle posizioni piegate di snowboard, wake e squat. Sciolto prima di flessori e couch stretch, l'allungamento diventa più comodo e va più in profondità.",
  steps:["A pancia in giù sugli avambracci, rullo sotto le cosce, corpo dritto come in un plank.","Scorri lento da sopra il ginocchio fino a qualche centimetro sotto la piega dell'anca, poi torna.","Sposta il peso un po' a destra e a sinistra per prendere anche l'esterno e l'interno della coscia.","Addominali attivi: la schiena non deve cedere."],
  cue:"Plank sugli avambracci, lento, schiena dritta.",
@@ -1046,7 +1131,7 @@ var EX_LIST = [
  easier:"Più peso sugli avambracci, meno sul rullo.", harder:"Una gamba alla volta, con l'altra appoggiata di lato."},
 {id:"rullo_ischio", roller:true, name:"Ischiocrurali sul rullo", kind:"rullo", sides:1, fixed:60, area:"rullo", equip:"Foam roller",
  muscles:"Ischiocrurali", sports:["gym","wake","snow","skate","surf"], zones:[],
- half:"Ora ruota le punte dei piedi in dentro e in fuori per prendere i lati della coscia.",
+ half:"Ora ruota le punte dei piedi in dentro e in fuori per prendere i lati della coscia.", parts:["Scorri su e giù","Ruota le punte"],
  why:"Dopo stacchi, corse e giornate sulla tavola il retro della coscia è duro: sciolto prima dell'allungamento, si apre con meno resistenza e la schiena resta più libera quando ti pieghi in avanti.",
  steps:["Seduto, rullo sotto le cosce e mani a terra dietro di te, gambe distese.","Solleva il bacino e scorri lento da sotto il gluteo fino a sopra il ginocchio, poi torna.","Sui punti più duri fermati 10–20 secondi respirando."],
  cue:"Bacino sollevato, lento, spalle lontane dalle orecchie.",
@@ -1054,7 +1139,7 @@ var EX_LIST = [
  easier:"Ginocchia leggermente piegate.", harder:"Una gamba alla volta, con l'altra accavallata sopra."},
 {id:"rullo_glutei", roller:true, name:"Glutei sul rullo", kind:"rullo", sides:2, fixed:45, area:"rullo", equip:"Foam roller",
  muscles:"Grande e medio gluteo, piriforme", sports:["snow","skate","surf","wake","gym"], zones:[], sideText:"caviglia {f} sul ginocchio",
- half:"Ora fermati sul punto più duro e respira lento per 10–20 secondi.",
+ half:"Ora fermati sul punto più duro e respira lento per 10–20 secondi.", parts:["Scorri piano","Fermo e respira"],
  why:"Glutei e piriforme lavorano in ogni curva e in ogni atterraggio. Sciolti prima di piccione, 90/90 e figura 4, le anche si aprono con meno resistenza.",
  steps:["Seduto sul rullo, mani a terra dietro di te, piedi a terra.","Accavalla una caviglia sul ginocchio opposto, come nella figura 4.","Inclinati verso il lato della gamba accavallata e scorri lento su tutto il gluteo.","Sui punti più duri fermati e respira."],
  cue:"Caviglia sul ginocchio, inclinati sul lato che lavora.",
@@ -1062,7 +1147,7 @@ var EX_LIST = [
  easier:"Senza accavallare: entrambi i piedi a terra.", harder:"Porta più peso sul lato che lavora."},
 {id:"rullo_dorsali", roller:true, name:"Dorsali sul rullo", kind:"rullo", sides:2, fixed:45, area:"rullo", equip:"Foam roller",
  muscles:"Gran dorsale, grande rotondo", sports:["surf","wake","gym","snow"], zones:[], sideText:"fianco {m} sul rullo",
- half:"Ora ruota leggermente il busto in avanti e indietro sopra il rullo.",
+ half:"Ora ruota leggermente il busto in avanti e indietro sopra il rullo.", parts:["Scorri piano","Ruota il busto"],
  why:"Pagaiata, trazione del cavo e tirate in palestra accorciano i dorsali, che tirano le spalle in avanti e frenano le braccia sopra la testa. Sciolti, aiutano toracica e postura.",
  steps:["Sdraiato su un fianco con il rullo sotto l'ascella, braccio di sotto disteso sopra la testa con il pollice in su.","Gamba sopra piegata con il piede a terra e mano libera a terra davanti al petto per regolare il peso.","Scorri lento dall'ascella fino a metà schiena, poi torna.","Se senti la spalla instabile o dolorante, esci e salta l'esercizio."],
  cue:"Pollice in su, lento, regola il peso con mano e piede.",
@@ -1370,6 +1455,10 @@ var F3 = (function(){
       var g = limb(J["sh"+sd], FT, o, true, isR, spec, B.ua, B.fa, resolve);
       var hd = spec.hd ? nrm(spec.hd) : (spec.hb ? nrm(rotAx(g.dl, cross(g.dl, g.pu), spec.hb*D)) : g.dl);
       J["el"+sd] = g.m; J["wr"+sd] = g.e; J["hand"+sd] = madd(g.e, hd, B.hand); g.hd = hd;
+      if (spec.th){ /* pollice: fa capire dove guarda il palmo */
+        var thv = nrm(madd(nrm(spec.th), hd, -dot(nrm(spec.th), hd)));
+        J["thb"+sd] = madd(g.e, hd, 0.035); J["thumb"+sd] = madd(J["thb"+sd], nrm(add(thv, mul(hd, 0.45))), 0.06);
+      }
       J["grip"+sd] = madd(g.e, hd, 0.075);
       R["arm"+sd] = g;
     });
@@ -1481,6 +1570,11 @@ var F3 = (function(){
       cap("uarm"+sd, a.a, a.m, 0.054, 0.04, "skin", farA, {to:0.42, ra:0.06, rb:0.052, col:"top"});
       cap("farm"+sd, a.m, a.e, 0.038, 0.029, "skin", farA);
       cap("hand"+sd, a.e, J["hand"+sd], 0.031, 0.024, "skin", farA, null, 0.02);
+      if (J["thumb"+sd]){
+        var hdv = a.hd, pn = nrm(sd === "R" ? cross(sub(J["thumb"+sd], J["thb"+sd]), hdv) : cross(hdv, sub(J["thumb"+sd], J["thb"+sd])));
+        cap("palm"+sd, madd(madd(a.e, hdv, 0.02), pn, 0.016), madd(J["hand"+sd], pn, 0.012), 0.019, 0.015, "palm", farA, null, 0.02);
+        cap("thumb"+sd, J["thb"+sd], J["thumb"+sd], 0.017, 0.014, "skin", farA, null, 0.021);
+      }
     });
     return out;
   }
@@ -1550,7 +1644,11 @@ var F3 = (function(){
     (hl || []).forEach(function(h){ (hlBy[h[0]] = hlBy[h[0]] || []).push(h); });
     prims.forEach(function(p){
       var svg = "", d = 0, cls = "c-" + p.col + (p.far ? "2" : "");
-      if (p.k === "c"){
+      if (p.k === "c" && p.col === "palm"){
+        var pa = P2(cam, p.a), pb = P2(cam, p.b);
+        d = dep(cam, mix(p.a, p.b, 0.5));
+        svg = '<path class="' + cls + '" d="' + capPath(pa, p.ra*SC, pb, p.rb*SC) + '"/>';
+      } else if (p.k === "c"){
         var a = P2(cam, p.a), b = P2(cam, p.b), ra = p.ra*SC, rb = p.rb*SC;
         d = dep(cam, mix(p.a, p.b, 0.5));
         svg = '<path class="o ' + cls + '" d="' + capPath(a, ra, b, rb) + '"/>';
@@ -1680,21 +1778,41 @@ var F3 = (function(){
     return t < 0.5 ? a : b;
   }
   var LIMBS = {lL:1, lR:1, aL:1, aR:1};
+  /* Direzione intermedia tra due direzioni: se sono quasi opposte, ruota invece di passare per lo zero (niente mani o piedi che si ribaltano di colpo) */
+  function dirMix(a, b, t, hint){
+    var c = clamp(dot(a, b), -1, 1);
+    if (c > -0.5) return nrm(mix(a, b, t));
+    var ax = cross(a, b), l = len(ax);
+    if (l < 0.05){
+      ax = hint ? cross(a, hint) : [0,0,0]; l = len(ax);
+      if (l < 1e-3){ ax = cross(a, Math.abs(a[1]) < 0.9 ? [0,1,0] : [1,0,0]); l = len(ax); }
+    }
+    return nrm(rotAx(a, mul(ax, 1/l), Math.acos(c)*t));
+  }
   function sameT(a, b){ return Array.isArray(a) && Array.isArray(b) || (a.j && b.j && a.j === b.j && (a.fr || "T") === (b.fr || "T")); }
   function lerpLimb(a, b, t){
     a = a || {}; b = b || {};
     var o = {}, k;
     ["pf","fr","hb","tw","b"].forEach(function(q){ if (a[q] != null || b[q] != null) o[q] = (a[q] || 0) + ((b[q] || 0) - (a[q] || 0))*t; });
-    if (a.fw || b.fw){ o.fw = nrm(mix(a.fw || a._fd, b.fw || b._fd, t)); if (a.fu || b.fu) o.fu = nrm(mix(a.fu || a._du, b.fu || b._du, t)); }
-    if (a.hd || b.hd) o.hd = nrm(mix(a.hd || a._hd, b.hd || b._hd, t));
+    if (a.fw || b.fw){
+      var fa = a.fw || a._fd, ua = a.fu || a._du;
+      o.fw = dirMix(fa, b.fw || b._fd, t, ua); o.fu = dirMix(ua, b.fu || b._du, t, mul(fa, -1));
+    }
+    if (a.hd || b.hd) o.hd = dirMix(a.hd || a._hd, b.hd || b._hd, t, [0,1,0]);
+    if (a.th && b.th) o.th = dirMix(a.th, b.th, t, [1,0,0]); else if (a.th || b.th) o.th = (t < 0.5 ? a.th : b.th) || null;
     if (!a.t && !b.t){
       o.d = lerpVal(a.d || [0,-90], b.d || [0,-90], t);
-      if (a.p || b.p) o.p = nrm(mix(a._p, b._p, t));
+      if (a.p || b.p) o.p = dirMix(a._p, b._p, t);
     } else if (a.t && b.t && sameT(a.t, b.t)){
       o.t = a.t.j ? {j:a.t.j, fr:a.t.fr, o:mix(a.t.o || [0,0,0], b.t.o || [0,0,0], t), l:(a.t.l || b.t.l) ? mix(a.t.l || [0,0,0], b.t.l || [0,0,0], t) : null} : mix(a.t, b.t, t);
-      if (a.p || b.p) o.p = nrm(mix(a._p, b._p, t));
+      if (a.p || b.p) o.p = dirMix(a._p, b._p, t);
     } else {
-      o.t = mix(a._w, b._w, t); o.p = nrm(mix(a._p, b._p, t)); delete o.tw; delete o.b;
+      o.t = mix(a._w, b._w, t); o.p = dirMix(a._p, b._p, t); delete o.tw; delete o.b;
+      if (a._rel && b._rel){
+        /* La linea retta tra le due posizioni del polso passerebbe dentro il corpo (vicino alla spalla): meglio un arco attorno alla spalla */
+        var la = len(a._rel), lb = len(b._rel), lm = len(mix(a._rel, b._rel, 0.5));
+        if (lm < 0.62*Math.min(la, lb)) o.t = {j:a._sh, o:mul(dirMix(nrm(a._rel), nrm(b._rel), t, [0,1,0]), la + (lb - la)*t)};
+      }
     }
     return o;
   }
@@ -1712,6 +1830,7 @@ var F3 = (function(){
         for (q in (K["l"+sd] || {})) l[q] = K["l"+sd][q];
         for (q in (K["a"+sd] || {})) a[q] = K["a"+sd][q];
         l._w = gl.e; l._p = gl.pu; l._fd = gl.fd; l._du = R["dor"+sd]; a._w = ga.e; a._p = ga.pu; a._hd = ga.hd;
+        a._rel = sub(ga.e, R.J["sh"+sd]); a._sh = "sh"+sd;
         o["l"+sd] = l; o["a"+sd] = a;
       });
       return o;
@@ -1765,6 +1884,19 @@ var F3 = (function(){
     return out;
   }
 
+  /* Freccia piena per il contrai-rilassa: la forza che spinge sull'articolazione */
+  function pushSVG(art, cam, R){
+    var j = art.push[0], dv = art.push[1], p = R.J[j];
+    if (!p) return "";
+    var d = dv.to ? nrm(sub(R.J[dv.to], p)) : nrm(dv), off = art.push[2] || 0.05;
+    var A = P2(cam, madd(p, d, -(off + 0.27))), Bp = P2(cam, madd(p, d, -off));
+    var ux = Bp[0]-A[0], uy = Bp[1]-A[1], l = Math.sqrt(ux*ux + uy*uy) || 1; ux /= l; uy /= l;
+    var bx = Bp[0] - ux*13, by = Bp[1] - uy*13;
+    var head = 'M' + pt(Bp) + 'L' + pt([bx - uy*10, by + ux*10]) + 'L' + pt([bx + uy*10, by - ux*10]) + 'Z';
+    var line = 'M' + pt(A) + 'L' + pt([bx, by]);
+    return '<g class="push"><path class="puo" d="' + line + '"/><path class="puo" d="' + head + '"/><path class="pu" d="' + line + '"/><path class="puh" d="' + head + '"/></g>';
+  }
+
   /* ---------- Scena completa ---------- */
   function scene(art, K, opt){
     var cam = camera(art.cam || [30, 12]), R = evalPose(K);
@@ -1808,9 +1940,10 @@ var F3 = (function(){
   }
   function frameSVG(art, K, opt){
     var sc = scene(art, K, opt), cam = sc.cam;
-    var g = opt.ghost ? ghostSVG(art, cam, opt.ghost) : "";
+    var gk = opt.ghost || (art.ghost != null ? keys(art)[art.ghost] : null); /* sagoma della posa di partenza, se l'esercizio la chiede */
+    var g = gk ? ghostSVG(art, cam, gk) : "";
     if (art._trail == null) art._trail = trailSVG(art, cam);
-    return floorSVG(art, cam, sc.R) + shadows(sc.prims, cam) + g + sc.body.svg + (opt.notrail ? "" : art._trail);
+    return floorSVG(art, cam, sc.R) + shadows(sc.prims, cam) + g + sc.body.svg + (opt.notrail ? "" : art._trail) + (opt.push && art.push ? pushSVG(art, cam, sc.R) : "");
   }
   function ghostSVG(art, cam, K){
     var R = evalPose(K), prims = bodyPrims(R, cam);
@@ -1862,14 +1995,16 @@ var ART = {
 flessori:{cam:[28,8], mat:[0,0,1.6,0.62], props:[CUSH(-0.25,0.1)],
   k:[{p:[-0.2,0.55,0], lR:{t:[-0.66,0.085,0.1], p:[0.4,-1,0], pf:85}, lL:{t:[0.3,0.072,-0.12], fw:[1,0,-0.1]},
       aL:{t:{j:"kneeL", o:[-0.02,0.1,0.02]}}, aR:{t:{j:"kneeL", o:[-0.05,0.12,0.09]}}},
-     {p:[-0.11,0.52,0], o:[0,-8,0], s:[0,-10,0], aR:{d:[8,96], b:8}}],
-  hl:[["thighR","ant",0,0.55],["pelvis",[1,0,0.7]]], tr:[["handR",0,1]]},
+     {aR:{d:[4,8], b:6, p:[-0.5,-1,0]}},
+     {p:[-0.11,0.52,0], o:[0,-8,0], s:[0,-10,0], aR:{d:[8,96], b:8, p:[-0.5,-1,0]}}],
+  seq:[[0,0.7],[0,1,0.8],[1,2,1.0],[2,2.4],[2,1,0.9],[1,0,0.7]],
+  hl:[["thighR","ant",0,0.55],["pelvis",[1,0,0.7]]], tr:[["handR",0,2,0,null,1]]},
 couch:{cam:[24,8], mat:[0,0,1.6,0.62], walls:[WALLX(-0.62,1.3)], props:[CUSH(-0.5,0.09)],
   k:[{p:[-0.37,0.52,0], o:[0,40,0], s:[12,0,0], n:[-10,0,0],
       lR:{t:[-0.548,0.53,0.09], p:[-0.3,-1,0], pf:90}, lL:{t:[0.12,0.072,-0.1], fw:[1,0,-0.1]},
       aL:{t:[0.08,0.55,-0.14]}, aR:{t:[0.1,0.55,-0.02]}},
      {o:[0,-4,0], s:[0,0,0], n:[0,0,0], aL:{t:{j:"pelvis", o:[0.02,0.15,-0.19]}}, aR:{t:{j:"pelvis", o:[0.02,0.15,0.19]}}}],
-  hl:[["thighR","ant",0,0.9],["pelvis","front"]], tr:[["head",0,1]]},
+  hl:[["thighR","ant",0,0.9],["pelvis","front"]], tr:[["head",0,1,0,[0.04,0.2,0]]]},
 piccione:{cam:[40,20], mat:[-0.15,0,1.8,0.62],
   k:[cp(Q4),
      {p:[0,0.2,0], o:[0,44,0], s:[-6,0,0], n:[-14,0,0],
@@ -1930,7 +2065,7 @@ talloni:{cam:[26,14], mat:[-0.1,0,1.4,0.62],
   hl:[["shinR","ant",0.2,1]], tr:[["pelvis",0,1,0,[0,0,0.25]]]},
 /* ---------- Colonna ---------- */
 gattomucca:{cam:[-6,10], mat:[0.05,0,1.7,0.62],
-  k:[cp(Q4, {o:[0,105,0], s:[-35,0,0], n:[-30,0,0]}), {o:[0,65,0], s:[35,0,0], n:[35,0,0]}],
+  k:[cp(Q4, {o:[0,108,0], s:[-40,0,0], n:[-30,0,0]}), {o:[0,60,0], s:[32,0,0], n:[34,0,0]}],
   seq:[[0,1.2],[0,1,2],[1,1.2],[1,0,2]], hl:[["abd","back"],["chest","back"]], tr:[["waist",0,1,1,[0,0.16,0]]]},
 libro:{side:"L", cam:[-72,36], mat:[0,0,1.8,0.9], props:[{t:"ell", c:[0.42,0.2,0.43], rad:[0.07,0.08,0.06]}],
   k:[cp(LIBRO0), {st:[0,0,58], n:[10,0,40], aL:{d:[118,-5], b:5}}],
@@ -1947,10 +2082,10 @@ torsione:{side:"L", cam:[76,58], mat:[0,0,1.8,1.1],
   hl:[["abd",[0,0,1]],["chest","front"]], tr:[["kneeR",0,1]]},
 foam:{cam:[6,10], mat:[0,0,1.7,0.62], props:[ROLLZ(-0.41,-0.32,0.32)],
   k:[cp(FOAM0, {o:[0,-68,0], n:[18,0,0],
-      aL:{t:{j:"head", fr:"H", l:[-0.1,0.01,-0.075]}, p:[1,0.5,-0.45], hd:[0,0,1]}, aR:{t:{j:"head", fr:"H", l:[-0.1,0.01,0.075]}, p:[1,0.5,0.45], hd:[0,0,-1]}}),
+      aL:{t:{j:"head", fr:"H", l:[-0.1,0.03,-0.075]}, p:[0.25,1,-0.5], hd:[0,0,1]}, aR:{t:{j:"head", fr:"H", l:[-0.1,0.03,0.075]}, p:[0.25,1,0.5], hd:[0,0,-1]}}),
      {o:[0,-58,0], s:[4,0,0], st:[-40,0,0], n:[4,0,0],
-      aL:{t:{j:"head", fr:"H", l:[-0.1,0.01,-0.075]}, p:[0.6,1,-0.45], hd:[0,0,1]}, aR:{t:{j:"head", fr:"H", l:[-0.1,0.01,0.075]}, p:[0.6,1,0.45], hd:[0,0,-1]}}],
-  seq:[[0,0.6],[0,1,1.5],[1,0.8],[1,0,1.4]], hl:[["chest","back"]], tr:[["head",0,1]]},
+      aL:{t:{j:"head", fr:"H", l:[-0.1,0.03,-0.075]}, p:[0.1,1,-0.5], hd:[0,0,1]}, aR:{t:{j:"head", fr:"H", l:[-0.1,0.03,0.075]}, p:[0.1,1,0.5], hd:[0,0,-1]}}],
+  seq:[[0,0.6],[0,1,1.5],[1,0.8],[1,0,1.4]], hl:[["chest","back"]], tr:[["head",0,1,0,[-0.1,0.4,0]]]},
 laterale:{cam:[88,6],
   k:[{p:[0,0.9,0.02], lL:{t:[0.02,0.072,-0.07], fw:[1,0,-0.1]}, lR:{t:[-0.07,0.072,-0.14], fw:[1,0,0.05]},
       aR:{d:[80,85], b:6}, aL:{t:{j:"wrR", o:[0,0.02,-0.05]}}},
@@ -1969,7 +2104,7 @@ bambino:{cam:[-15,55], mat:[0.15,0,1.6,1.0],
   k:[cp(CHILD, {aL:{t:[0.78,0.035,-0.16], hd:[1,0,0]}, aR:{t:[0.78,0.035,0.16], hd:[1,0,0]}}),
      {s:[6,-24,0], n:[20,-8,0], aL:{t:[0.5,0.035,-0.66], hd:[0.55,0,-0.84]}, aR:{t:[0.6,0.035,-0.46], hd:[0.55,0,-0.84]}}],
   hl:[["abd",[0,0,1]],["chest",[0,0,1]]], tr:[["handR",0,1]]},
-pettorale:{cam:[150,14], focus:["head","shL","shR","elR","wrR","handR","elL","wrL","pelvis","kneeL","kneeR","toeL","toeR","heelL","heelR"], props:[{t:"box", c:[0.06,1.05,0.47], h:[0.045,1.05,0.06]}],
+pettorale:{cam:[125,30], focus:["head","shL","shR","elR","wrR","handR","elL","wrL","pelvis","kneeL","kneeR","toeL","toeR","heelL","heelR"], props:[{t:"box", c:[0.06,1.05,0.47], h:[0.045,1.05,0.06]}],
   k:[{p:[-0.05,0.93,0], lL:{t:[-0.05,0.072,-0.1], fw:[1,0,-0.1]}, lR:{t:[-0.02,0.072,0.1], fw:[1,0,0.1]},
       aR:{t:[0.03,1.62,0.41], p:[0,-1,0.4], hd:[0,1,0]}, aL:ARM0},
      {p:[0.12,0.9,0], s:[0,0,16], lR:{t:[0.42,0.072,0.1], fw:[1,0,0.1]}}],
@@ -1990,16 +2125,19 @@ dislocazioni:{cam:[22,6], props:[{t:"stick", a:{j:"gripL"}, b:{j:"gripR"}, ext:0
   hl:[["chest",[1,0.3,0]],["uarmR","ant",0,0.5]], tr:[["handR",0,2,0,null,1]]},
 wallslide:{cam:[52,6], walls:[WALLX(-0.19,1.95)],
   k:[cp(STAND, {p:[-0.05,0.9,0], sc:[0,-0.03], lL:{t:[0.22,0.072,-0.11], fw:[1,0,-0.1]}, lR:{t:[0.22,0.072,0.11], fw:[1,0,0.1]},
-      aL:{d:[95,-20], b:95, tw:10}, aR:{d:[95,-20], b:95, tw:10}}),
-     {aL:{d:[95,58], b:20}, aR:{d:[95,58], b:20}}],
-  seq:[[0,0.4],[0,1,1.4],[1,0.5],[1,0,1.4]], hl:[["chest","back"]], tr:[["handR",0,1]]},
-trapezio:{cam:[88,4], focus:["head","neck","shL","shR","elL","elR","wrL","wrR","waist","pelvis"],
-  k:[cp(STAND, {aR:{d:[80,-84], b:6}}), {n:[4,-32,0], aL:{t:{j:"head", fr:"H", l:[0,0.1,0.07]}}}],
-  hl:[["neck",[0,0,1]],["girdle",[0,1,0.5]]], tr:[["head",0,1]]},
-mento:{cam:[2,4], focus:["head","neck","shL","shR","chest","waist"],
-  k:[cp(STAND, {hx:0.035, n:[-6,0,0]}), {hx:-0.025, n:[6,0,0]}],
+      aL:{d:[106,-18], b:92, tw:-5}, aR:{d:[106,-18], b:92, tw:-5}}),
+     {aL:{d:[114,56], b:18, tw:-15}, aR:{d:[114,56], b:18, tw:-15}}],
+  seq:[[0,0.4],[0,1,1.4],[1,0.5],[1,0,1.4]], hl:[["uarmR","post",0,0.55],["uarmL","post",0,0.55]], tr:[["handR",0,1]]},
+trapezio:{cam:[88,4], focus:["head","neck","shL","shR","elL","elR","wrL","wrR","handL","waist","pelvis"],
+  k:[cp(STAND, {aR:{d:[80,-84], b:6}}),
+     {n:[2,-16,0], aL:{d:[90,48], b:112, p:[0,0,-1]}},
+     {n:[4,-30,0], aL:{t:{j:"head", fr:"H", l:[0,0.115,0.03]}, p:[0,0.3,-1], hd:[0.1,-0.35,1]}}],
+  hold:2, seq:[[0,0.5],[0,1,1.1],[1,2,0.9],[2,2.6],[2,1,0.8],[1,0,1.0]],
+  hl:[["neck",[0,0,1]],["girdle",[0,1,0.5]]]},
+mento:{cam:[4,4], focus:["head","neck","shL","shR","chest"], ghost:0,
+  k:[cp(STAND, {hx:0.05, n:[-8,0,0]}), {hx:-0.025, n:[6,0,0]}],
   seq:[[0,0.4],[0,1,1],[1,1.6],[1,0,1]], hl:[["neck","front"]], tr:[["head",0,1,1,[0.2,0.02,0]]]},
-polsi:{cam:[38,4], focus:["head","shL","shR","elR","wrR","handR","elL","wrL","handL","waist"],
+polsi:{cam:[38,4], focus:["neck","shR","elR","wrR","handR","thumbR"],
   k:[cp(STAND, {aR:{d:[0,-4], b:2}}), {aR:{d:[0,-4], b:2, hd:[0.25,-1,0.05]}, aL:{t:{j:"handR", o:[0.03,0.02,-0.04]}}}],
   hl:[["farmR","ant",0.1,1]], tr:[["handR",0,1]]},
 /* ---------- Prima dello sport ---------- */
@@ -2133,7 +2271,7 @@ wallslide_soft:{cam:[-42,8], walls:[WALLX(0.45,2.0)],
      {aL:{t:[0.41,1.72,-0.19], hd:[0,1,0], p:[0.3,-1,-0.2]}, aR:{t:[0.41,1.72,0.19], hd:[0,1,0], p:[0.3,-1,0.2]}}],
   seq:[[0,0.4],[0,1,1.4],[1,0.5],[1,0,1.4]], hl:[["chest","back"]], tr:[["handR",0,1]]},
 laterale_soft:{cam:[88,6],
-  k:[cp(STAND, {lL:{t:[0,0.072,-0.11], fw:[1,0,-0.1]}, lR:{t:[0,0.072,0.11], fw:[1,0,0.1]},
+  k:[cp(STAND, {lL:{t:[0,0.072,-0.11], fw:[1,0,-0.1], p:[1,0,0]}, lR:{t:[0,0.072,0.11], fw:[1,0,0.1], p:[1,0,0]},
       aL:{t:{j:"pelvis", fr:"P", l:[0.02,0.15,-0.19]}}, aR:{t:{j:"pelvis", fr:"P", l:[0.02,0.15,0.19]}}}),
      {p:[0,0.925,0.06], s:[0,-22,0], n:[0,-6,0]}],
   hl:[["abd",[0,0,1]],["chest",[0,0.2,1]]], tr:[["head",0,1]]},
@@ -2147,6 +2285,78 @@ rotazioni_soft:{cam:[82,22],
   seq:[[0,0.15],[0,1,1.2],[1,0.15],[1,0,1.2]], tr:[["elR",0,1,1]]}
 };
 ART.legswing_soft = ART.legswing;
+/* ---------- Seconda metà: esercizi che a metà tempo cambiano posizione. La posa 0 è quella in cui finisce la prima metà ---------- */
+function rawKey(art, i){ var o = {}, j, k; for (j = 0; j <= i; j++) for (k in art.k[j]) o[k] = art.k[j][k]; return o; }
+ART.polsi.k[0] = cp(ART.polsi.k[0], {aR:{d:[0,-4], b:2, th:[0,0,1]}});
+ART.polsi.k[1] = cp(ART.polsi.k[1], {aR:{d:[0,-4], b:2, hd:[0.25,-1,0.05], th:[0,0,1]}});
+ART.polpaccio_2 = {cam:[-38,10], walls:[WALLX(0.62)],
+  k:[rawKey(ART.polpaccio, 1), {p:[0.06,0.75,0], o:[0,18,0]}],
+  hold:1, seq:[[0,0.5],[0,1,1.2],[1,2.2],[1,0,1.0]],
+  hl:[["shinR","post",0.4,1]], tr:[["kneeR",0,1]]};
+ART.talloni_2 = {cam:[26,14], mat:[-0.1,0,1.4,0.62],
+  k:[rawKey(ART.talloni, 1), {p:[-0.36,0.33,0], o:[0,-4,0],
+     lL:{t:[-0.41,0.2,-0.1], p:[1,-1,0], fw:[0.15,-1,0], fu:[1,0.15,0]}, lR:{t:[-0.41,0.2,0.1], p:[1,-1,0], fw:[0.15,-1,0], fu:[1,0.15,0]}}],
+  hold:1, seq:[[0,0.5],[0,1,1.3],[1,2.2],[1,0,1.1]],
+  hl:[["footR",[-1,0,0],0,1]], tr:[["heelR",0,1]]};
+ART.polsi_2 = {cam:[38,4], focus:["neck","shR","elR","wrR","handR","thumbR"],
+  k:[rawKey(ART.polsi, 1),
+     {aR:{d:[0,-4], b:2, hd:[1,0,0], th:[0,0,-1]}, aL:{t:{j:"wrR", o:[0.02,0.09,-0.09]}}},
+     {aR:{d:[0,-4], b:2, hd:[-0.3,-1,0], th:[0,0,-1]}, aL:{t:{j:"handR", o:[0.05,0.02,-0.03]}}}],
+  hold:2, seq:[[0,0.4],[0,1,1.0],[1,0.4],[1,2,1.0],[2,2.0],[2,0,1.2]],
+  hl:[["farmR","post",0.1,1]], tr:[["handR",1,2]]};
+ART.legswing_2 = {cam:[-100,12], props:[{t:"box", c:[0.44,0.75,0], h:[0.04,0.75,0.04]}],
+  k:[cp(STAND, {lR:{d:[80,-58], b:6, pf:10}, aL:{t:[0.41,1.18,-0.05], hd:[0,1,0]}, aR:{t:[0.41,1.18,0.05], hd:[0,1,0]}}),
+     {lR:{d:[-60,-66], b:8, pf:10}}],
+  seq:[[0,0.15],[0,1,0.85],[1,0.15],[1,0,0.85]],
+  hl:[["thighR","in",0.1,0.9]], tr:[["toeR",0,1,1]]};
+ART.rotazioni_2 = {cam:[18,8],
+  k:[cp(STAND, {p:[0,0.92,0], aL:{d:[0,-80], b:6}, aR:{d:[0,-80], b:6}}),
+     {aL:{d:[0,0], b:6}, aR:{d:[0,0], b:6}},
+     {aL:{d:[0,88], b:6}, aR:{d:[0,88], b:6}},
+     {aL:{d:[0,150], b:6}, aR:{d:[0,150], b:6}},
+     {aL:{d:[0,215], b:6}, aR:{d:[0,215], b:6}},
+     {aL:{d:[0,280], b:6}, aR:{d:[0,280], b:6}}],
+  seq:[[0,0.2],[0,1,0.5],[1,2,0.5],[2,3,0.5],[3,4,0.5],[4,5,0.5],[5,0.2],[5,4,0.5],[4,3,0.5],[3,2,0.5],[2,1,0.5],[1,0,0.5]],
+  tr:[["handR",1,3,0,null,2]]};
+ART.novanta_attivo_2 = {cam:[110,55], mat:[0,0,1.4,1.2],
+  k:[cp(N90, {aL:{t:{j:"shR", fr:"T", l:[0.1,-0.06,-0.04]}}, aR:{t:{j:"shL", fr:"T", l:[0.12,-0.1,0.04]}}}),
+     {lL:{t:[0.36,0.072,-0.3], p:[0.2,1,-0.2], fw:[1,0,-0.2]}, lR:{t:[0.36,0.072,0.3], p:[0.2,1,0.2], fw:[1,0,0.2]}},
+     {lL:{t:[0.56,0.05,0.17], p:[0.41,-0.08,-0.15], pf:25}, lR:{t:[-0.51,0.05,0.43], p:[-0.09,-0.08,0.43], pf:40}}],
+  seq:[[0,0.5],[0,1,1.0],[1,2,1.0],[2,0.8],[2,1,1.0],[1,0,1.0]],
+  hl:[["pelvis","right"],["pelvis","left"]], tr:[["kneeR",0,2,1,null,1]]};
+ART.rullo_polpacci_2 = {cam:[24,12], mat:[0.15,0,1.8,0.62], props:[ROLLZ(0.55,-0.05,0.32)],
+  k:[{p:[-0.085,0.25,0], o:[0,-48,0], lR:{t:[0.775,0.2,0.1], p:[0,1,0], pf:5}, lL:{t:[0.335,0.072,-0.12], fw:[1,0,0], p:[0.3,1,0]},
+      aL:{t:[-0.505,0.035,-0.2], hd:[1,0,0]}, aR:{t:[-0.505,0.035,0.2], hd:[1,0,0]}},
+     {lR:{t:[0.775,0.2,0.1], p:[0,0.5,0.87], pf:5}},
+     {lR:{t:[0.775,0.2,0.1], p:[0,0.5,-0.87], pf:5}}],
+  seq:[[0,0.3],[0,1,0.9],[1,0.4],[1,0,0.9],[0,2,0.9],[2,0.4],[2,0,0.9]],
+  hl:[["shinR","post",0.05,0.95]], tr:[["toeR",1,2,1,null,0]]};
+ART.rullo_quad_2 = {cam:[22,12], mat:[0.4,0,2.0,0.62], props:[ROLLZ(0.05,-0.3,0.3)],
+  k:[cp(rawKey(ART.rullo_quad, 0), {p:[0.3,0.25,0]}), {lR:{d:[0,-90], b:105, pf:30, p:[0,-1,0]}}],
+  seq:[[0,0.3],[0,1,1.0],[1,0.3],[1,0,1.0]],
+  hl:[["thighR","ant",0.05,0.95]], tr:[["ankleR",0,1,1]]};
+ART.rullo_ischio_2 = {cam:[24,12], mat:[0.2,0,1.9,0.62], props:[ROLLZ(0.3,-0.3,0.3)],
+  k:[{p:[0.05,0.24,0], o:[0,-46,0], lL:{t:[0.92,0.17,-0.1], p:[0,1,0], pf:-5}, lR:{t:[0.92,0.17,0.1], p:[0,1,0], pf:-5},
+      aL:{t:[-0.33,0.035,-0.2], hd:[1,0,0]}, aR:{t:[-0.33,0.035,0.2], hd:[1,0,0]}},
+     {lL:{t:[0.92,0.17,-0.1], p:[0,0.5,-0.87], pf:-5}, lR:{t:[0.92,0.17,0.1], p:[0,0.5,0.87], pf:-5}},
+     {lL:{t:[0.92,0.17,-0.1], p:[0,0.55,0.83], pf:-5}, lR:{t:[0.92,0.17,0.1], p:[0,0.55,-0.83], pf:-5}}],
+  seq:[[0,0.3],[0,1,0.9],[1,0.4],[1,0,0.9],[0,2,0.9],[2,0.4],[2,0,0.9]],
+  hl:[["thighR","post",0.05,0.95]], tr:[["toeR",1,2,1,null,0]]};
+ART.rullo_glutei_2 = {cam:[44,16], mat:[0.1,0,1.6,0.62], props:[ROLLZ(0,-0.32,0.32)],
+  k:[cp(rawKey(ART.rullo_glutei, 0), {p:[-0.015,0.27,0.01]}), {s:[-5,0,0], n:[-3,0,0], sc:[0.012,-0.01]}],
+  seq:[[0,0.6],[0,1,3.2],[1,0.6],[1,0,4.2]],
+  hl:[["pelvis",[-0.7,0,0.7]]]};
+ART.rullo_dorsali_2 = {cam:[-20,55], mat:[-0.1,0,1.9,0.8], props:[ROLLZ(-0.52,-0.25,0.25)],
+  k:[cp(rawKey(ART.rullo_dorsali, 0), {p:[-0.06,0.2,0]}), {o:[-90,0,72,16]}, {o:[-90,0,72,-16]}],
+  seq:[[0,0.3],[0,1,1.0],[1,0.4],[1,0,1.0],[0,2,1.0],[2,0.4],[2,0,1.0]],
+  hl:[["chest",[-0.3,0,-1]]], tr:[["shL",1,2,1,null,0]]};
+/* Contrai-rilassa: dove spingere (articolazione, direzione della spinta) */
+ART.flessori.push = ["kneeR",[0.45,-0.9,0]];
+ART.couch.push = ["ankleR",[-1,0,0]];
+ART.piccione.push = ["kneeR",[0,-1,0]];
+ART.figura4.push = ["ankleR",[0,-0.85,-0.5]];
+ART.ischio.push = ["ankleR",[0.7,-0.7,0]];
+ART.ischio_piedi.push = ["heelR",[0,-1,0]];
 /* ---------- Test di mobilità: in rosso la zona che il test mette alla prova ---------- */
 var TB = 0.56, TP = TB + 0.147;   /* letto: altezza del materasso; bacino sdraiato sul letto */
 ART.t_kw = {cam:[24,8], walls:[WALLX(0.56)],
@@ -2182,42 +2392,69 @@ function figLegend(e){
   var t = e.kind === "statico" ? "dove deve tirare" : e.kind === "rullo" ? "dove passa il rullo" : "cosa lavora";
   return '<span class="fig-legend"><i></i>In rosso: ' + t + '</span>';
 }
-function artOf(id){ return ART[id] || (EX[id] && EX[id].pose ? ART[EX[id].pose] : null); }
+function artOf(id, phase){
+  var base = ART[id] ? id : (EX[id] && EX[id].pose && ART[EX[id].pose] ? EX[id].pose : null);
+  if (!base) return null;
+  return (phase === 2 && (ART[id + "_2"] || ART[base + "_2"])) || ART[base];
+}
 var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 /* Disegno fermo nella posizione finale (miniature e intestazioni) */
-function fig(id, label, tight){
-  var a = artOf(id); if (!a) return "";
+function fig(id, label, tight, phase){
+  var a = artOf(id, phase); if (!a) return "";
   var K = F3.keys(a);
   return F3.svgOpen(F3.holdBox(a, 1.6), label) + F3.frameSVG(a, K[F3.holdIndex(a)], {}) + "</svg>";
 }
-/* Disegno animato: dalla posizione di partenza a quella finale, in ciclo */
+/* Disegno animato: dalla posizione di partenza a quella finale, in ciclo.
+   phase: 2 = seconda metà; enter: mostra una volta il passaggio alla posizione e poi resta fermo; push: freccia del contrai-rilassa */
 var FigAnim = (function(){
   var live = [];
   function stop(el){
     live = live.filter(function(A){ if (!el || A.el === el){ cancelAnimationFrame(A.raf); return false; } return true; });
   }
+  function enterTime(a){
+    var tl = F3.timeline(a), h = F3.holdIndex(a);
+    for (var i = 0; i < tl.segs.length; i++){
+      var s = tl.segs[i];
+      if (s.a === h && s.b === h) return s.t0;
+      if (s.b === h && s.a !== h) return s.t0 + s.d;
+    }
+    return 0;
+  }
   function mount(el, id, o){
     if (!el) return;
     o = o || {}; stop(el);
-    var a = artOf(id); if (!a){ el.innerHTML = ""; return; }
+    var old = el.querySelector("svg.fig"); if (old) el.removeChild(old);
+    el._fa = null;
+    var a = artOf(id, o.phase); if (!a) return;
     var K = F3.keys(a), ar = o.ar || 1.43;
     var still = o.mode === "hold" || REDUCED_MOTION || K.length < 2;
-    el.innerHTML = F3.svgOpen(F3.frameBox(a, ar), o.label, (o.mirror ? "mir " : "") + (still ? "pulse" : "anim")) + '<g class="fx"></g></svg>';
-    var g = el.querySelector("g.fx");
-    if (still){ g.innerHTML = F3.frameSVG(a, K[F3.holdIndex(a)], {ghost: REDUCED_MOTION && K.length > 1 ? K[0] : null}); return; }
-    var A = {el:el, raf:0, t0:performance.now(), last:-1e9};
+    var enter = still && !!o.enter && !REDUCED_MOTION && K.length > 1;
+    el.insertAdjacentHTML("afterbegin", F3.svgOpen(F3.frameBox(a, ar), o.label, (o.mirror ? "mir " : "") + (still && !enter ? "pulse" : "anim") + (o.swap && !REDUCED_MOTION ? " swap" : "")) + '<g class="fx"></g></svg>');
+    var svg = el.querySelector("svg.fig"), g = svg.querySelector("g.fx");
+    var st = el._fa = {still:still, push:!!o.push, draw:null};
+    st.draw = function(){ g.innerHTML = F3.frameSVG(a, K[F3.holdIndex(a)], {ghost: REDUCED_MOTION && K.length > 1 && a.ghost == null ? K[0] : null, push:st.push}); };
+    if (still && !enter){ st.draw(); return; }
+    var A = {el:el, raf:0, t0:performance.now(), last:-1e9}, tEnd = enter ? enterTime(a) : 0;
     function frame(now){
       A.raf = requestAnimationFrame(frame);
       if (now - A.last < 33) return;
       A.last = now;
       var t = (now - A.t0)/1000;
+      if (enter && t >= tEnd){ stop(el); svg.classList.remove("anim"); svg.classList.add("pulse"); st.draw(); return; }
       g.innerHTML = F3.frameSVG(a, F3.poseAt(a, t), {});
       g.style.setProperty("--mh", (0.75 + 0.25*Math.sin(t*3.6)).toFixed(2));
     }
     A.raf = requestAnimationFrame(frame);
     live.push(A);
   }
-  return {mount:mount, stop:stop};
+  /* Freccia "spingi" accesa o spenta sul disegno fermo */
+  function push(el, on){
+    var st = el && el._fa;
+    if (!st || !st.still || st.push === !!on) return;
+    st.push = !!on;
+    if (!live.some(function(A){ return A.el === el; })) st.draw();
+  }
+  return {mount:mount, stop:stop, push:push};
 })();
 
 /* ---------- Sessioni e scheda settimanale ---------- */
@@ -2312,6 +2549,83 @@ var PLANS = {
   7:["A","B","C","D","T","E","G"]
 };
 
+/* Sessioni speciali: recupero dopo l'allenamento nei giorni liberi e postura del giorno */
+TEMPLATES.R = {name:"Dopo l'allenamento", short:"DOPO", color:"#4f8a5b", sports:["gym","snow","surf","skate","wake"],
+  desc:"Recupero dopo l'allenamento.", prio:["figura4","torsione","bambino","ischio","flessori","respiro"], flow:["flessori","bambino","ischio","figura4","torsione","respiro"]};
+TEMPLATES.Z = {name:"Postura del giorno", short:"POST", color:"#7656b3", sports:["post"], prog:false, pnf:false,
+  desc:"Pochi minuti per petto, scapole, collo e core.", prio:[], flow:[]};
+
+/* ---------- Allenamento del giorno: la sessione parte dai muscoli che hai usato ---------- */
+var TRAIN_SP = ["gym","snow","surf","skate","wake"];
+var GYM_PARTS = [["legs","Gambe"],["upper","Parte alta"],["full","Tutto"]];
+var TRAIN_NAME = {gym:["la palestra","palestra"], snow:["lo snowboard","snowboard"], surf:["il surf","surf"], skate:["lo skate","skate"], wake:["il wakeboard","wake"]};
+var GYM_NAME = {legs:"gambe", upper:"parte alta", full:"tutto il corpo"};
+var TRAIN = {
+  gym_legs:{focus:["couch","flessori","piccione","ischio","polpaccio","figura4","farfalla","talloni"], roll:["rullo_quad","rullo_glutei"],
+    avoid:["squat1","cosacco","popup","ponte","gambatesa"], what:["quadricipiti","glutei","flessori","polpacci"]},
+  gym_upper:{focus:["pettorale","dorsale","bambino","crossbody","ago","polsi","trapezio","foam"], roll:["rullo_dorsali","petto_rullo"],
+    avoid:["remata","dislocazioni"], what:["petto","dorsali","spalle"]},
+  gym_full:{focus:["flessori","pettorale","dorsale","ischio","piccione","couch","bambino","figura4"], roll:["rullo_quad","rullo_dorsali"],
+    avoid:["squat1","cosacco","popup","remata"], what:["anche","petto","dorsali"]},
+  snow:{focus:["couch","flessori","polpaccio","piccione","figura4","talloni","polsi","torsione","respiro"], roll:["rullo_quad","rullo_polpacci","rullo_glutei"],
+    avoid:["squat1","cosacco","popup","gambatesa","novanta_attivo"], what:["quadricipiti","glutei","polpacci","polsi"]},
+  surf:{focus:["bambino","dorsale","pettorale","ago","crossbody","trapezio","flessori","figura4","torsione","respiro"], roll:["rullo_dorsali","petto_rullo"],
+    avoid:["popup","remata","sfinge","dislocazioni"], what:["dorsali","spalle","petto","collo"]},
+  skate:{focus:["polpaccio","flessori","couch","piccione","polsi","ischio","figura4","talloni"], roll:["rullo_polpacci","rullo_quad"],
+    avoid:["squat1","cosacco","popup"], what:["polpacci","caviglie","anche","polsi"]},
+  wake:{focus:["polsi","dorsale","bambino","crossbody","flessori","couch","figura4","torsione","respiro"], roll:["rullo_dorsali","rullo_quad"],
+    avoid:["remata","squat1","popup"], what:["avambracci","dorsali","gambe"]}
+};
+function trainParts(tr){ return tr.sp.map(function(s){ return TRAIN[s === "gym" ? "gym_" + (tr.gym || "full") : s]; }).filter(Boolean); }
+function interleave(lists){
+  var out = [], i = 0, more = true;
+  while (more){ more = false; lists.forEach(function(l){ if (i < l.length){ more = true; if (out.indexOf(l[i]) < 0) out.push(l[i]); } }); i++; }
+  return out;
+}
+function listIt(a){ return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " e " + a[a.length - 1]; }
+function trainTitle(tr){
+  if (tr.sp.length === 1){ var k = tr.sp[0]; return "Dopo " + TRAIN_NAME[k][0] + (k === "gym" ? ": " + GYM_NAME[tr.gym || "full"] : ""); }
+  return "Dopo " + listIt(tr.sp.map(function(k){ return TRAIN_NAME[k][1]; }));
+}
+function trainWhat(TK){ var w = []; TK.forEach(function(t){ t.what.forEach(function(x){ if (w.indexOf(x) < 0) w.push(x); }); }); return w; }
+
+/* Posizione di partenza di ogni esercizio: 0 in piedi, 1 in ginocchio, 2 seduto, 3 a pancia in giù o su un fianco, 4 a pancia in su, 5 chiusura */
+var POS = {caviglia:0, polpaccio:0, squat1:0, cosacco:0, squat:0, squat_soft:0, legswing:0, legswing_soft:0, rotazioni:0, rotazioni_soft:0, dislocazioni:0,
+  pettorale:0, crossbody:0, polsi:0, trapezio:0, mento:0, laterale:0, laterale_soft:0, wallslide:0, wallslide_soft:0, remata:0, rotesterna:0, palla:0, ischio_piedi:0, bruco:0,
+  flessori:1, couch:1, wgs:1, wgs_soft:1, gattomucca:1, cane:1, ago:1, bambino:1, bambino_soft:1, talloni:1, dorsale:1, piccione:1,
+  novanta:2, novanta_attivo:2, farfalla:2, divaricata:2, rullo_polpacci:2, rullo_ischio:2, rullo_glutei:2, foam:2, foam_soft:2,
+  sfinge:3, yw:3, popup:3, rullo_quad:3, libro:3, libro_soft:3, rullo_dorsali:3, addlift:3,
+  figura4:4, ischio:4, torsione:4, torsione_soft:4, ponte:4, deadbug:4, gambatesa:4, petto_rullo:4, squeeze:4, respiro:5};
+function posOf(id){ return id in POS ? POS[id] : 2; }
+function insertByPos(list, it){
+  var c = posOf(it.id), at = 0;
+  for (var i = 0; i < list.length; i++) if (posOf(list[i].id) <= c) at = i + 1;
+  list.splice(at, 0, it);
+}
+
+/* ---------- Postura ogni giorno: 3–4 esercizi a rotazione (apri il petto, attiva le scapole, collo, core) ---------- */
+var POSTURE_DAYS = [
+  ["pettorale","wallslide","mento","deadbug"],
+  ["foam","yw","mento","ponte"],
+  ["pettorale","remata","mento","deadbug"],
+  ["petto_rullo","wallslide","mento","ponte"],
+  ["pettorale","yw","mento","deadbug"],
+  ["foam","remata","mento","ponte"],
+  ["trapezio","wallslide","mento","ponte"]
+];
+var POSTURE_ALT = {pettorale:["petto_rullo","trapezio"], foam:["petto_rullo","pettorale","trapezio"], petto_rullo:["pettorale","foam","trapezio"], trapezio:["pettorale"],
+  wallslide:["yw","remata"], yw:["wallslide","remata"], remata:["yw","wallslide"], deadbug:["ponte"], ponte:["deadbug"], mento:[]};
+function postureFor(day, taken, opts){
+  var out = [];
+  POSTURE_DAYS[day].forEach(function(id){
+    var cands = adaptList([id].concat(POSTURE_ALT[id] || []), opts).filter(function(x){
+      return EX[x] && taken.indexOf(x) < 0 && out.indexOf(x) < 0 && !(x === "petto_rullo" && !opts.roller);
+    });
+    if (cands.length) out.push(cands[0]);
+  });
+  return out;
+}
+
 function round5(x){ return Math.round(x/5)*5; }
 function exDur(ex, hold, tight){
   if (ex.fixed) return ex.fixed;
@@ -2340,9 +2654,16 @@ function pathOf(opts){
   return {block:opts.block || P.block, cycle:opts.cycle || P.cycle};
 }
 function progHold(hold, pp){ return stepHold(hold, (pp.block === 2 ? 1 : 0) + (pp.cycle >= 2 ? 1 : 0)); }
-function buildSession(key, opts){
+function buildSession(key, opts, ctx){
+  ctx = ctx || {};
   var T = TEMPLATES[key], pp = pathOf(opts), active = pp.block === 3 && !!T.prio3;
-  var prio = adaptList(active ? T.prio3 : T.prio, opts), flow = adaptList(active ? T.flow3 : T.flow, opts);
+  /* Allenamento del giorno: prima gli allungamenti per i muscoli usati, poi la sessione prevista, senza il rinforzo già fatto */
+  var tr = ctx.train && ctx.train.sp && ctx.train.sp.length ? ctx.train : null, TK = tr ? trainParts(tr) : [], avoid = [];
+  TK.forEach(function(t){ t.avoid.forEach(function(x){ if (avoid.indexOf(x) < 0) avoid.push(x); }); });
+  var basePrio = adaptList(active ? T.prio3 : T.prio, opts);
+  var focus = tr ? adaptList(interleave(TK.map(function(t){ return t.focus; })), opts) : [];
+  var prio = focus.concat(basePrio.filter(function(id){ return focus.indexOf(id) < 0; })).filter(function(id){ return avoid.indexOf(id) < 0; });
+  var flow = adaptList(active ? T.flow3 : T.flow, opts);
   var minutes = Math.min(opts.minutes, T.maxMin || 999);
   var hold = Math.min(opts.hold, T.maxHold || 999);
   if (T.prog !== false) hold = progHold(hold, pp);
@@ -2352,7 +2673,7 @@ function buildSession(key, opts){
     var c = setCost(EX[id], hold, tight, true);
     if (used + c <= budget){ picked.push({id:id, sets:1}); used += c; }
   });
-  if (!picked.length){ picked.push({id:prio[0], sets:1}); used = setCost(EX[prio[0]], hold, tight, true); }
+  if (!picked.length && prio.length){ picked.push({id:prio[0], sets:1}); used = setCost(EX[prio[0]], hold, tight, true); }
   var added = true;
   while (added){
     added = false;
@@ -2363,16 +2684,25 @@ function buildSession(key, opts){
       if (used + c <= budget){ it.sets++; used += c; added = true; }
     });
   }
-  picked.sort(function(a, b){ return flow.indexOf(a.id) - flow.indexOf(b.id); });
+  if (tr) picked.sort(function(a, b){ return posOf(a.id) - posOf(b.id) || prio.indexOf(a.id) - prio.indexOf(b.id); });
+  else picked.sort(function(a, b){ return flow.indexOf(a.id) - flow.indexOf(b.id); });
   if (pp.block === 2 && T.pnf !== false) picked.forEach(function(it){ if (EX[it.id].pnfCue) it.pnf = true; });
   var omitted = prio.length - picked.length;
   /* Foam roller: si parte dal rullo sui muscoli che la sessione allunga, tempo in più rispetto ai minuti scelti */
-  var roll = (opts.roller && T.roll) ? adaptList(T.roll, opts).filter(function(id){ return !picked.some(function(it){ return it.id === id; }); }) : [];
+  var rollSrc = tr ? interleave(TK.map(function(t){ return t.roll; })).slice(0, 3) : T.roll;
+  var roll = (opts.roller && rollSrc) ? adaptList(rollSrc, opts).filter(function(id){ return !picked.some(function(it){ return it.id === id; }); }) : [];
   var rollSec = 0;
   roll.forEach(function(id){ rollSec += setCost(EX[id], hold, tight, true); });
+  /* Postura ogni giorno: esercizi in più, messi dove la posizione è la stessa */
+  var post = [], postSec = 0;
+  if (ctx.postureDay != null){
+    post = postureFor(ctx.postureDay, picked.map(function(it){ return it.id; }).concat(roll, avoid), opts);
+    post.forEach(function(id){ postSec += setCost(EX[id], hold, tight, true); insertByPos(picked, {id:id, sets:1, post:true}); });
+  }
   picked = roll.map(function(id){ return {id:id, sets:1, roll:true}; }).concat(picked);
-  return {key:key, items:picked, seconds:used + rollSec, rollSeconds:rollSec, rollCount:roll.length, hold:hold, minutes:minutes, tight:tight, block:pp.block, cycle:pp.cycle,
-    omitted:omitted,
+  return {key:key, items:picked, seconds:used + rollSec + postSec, rollSeconds:rollSec, rollCount:roll.length, postSeconds:postSec, postCount:post.length,
+    hold:hold, minutes:minutes, tight:tight, block:pp.block, cycle:pp.cycle, omitted:omitted,
+    train:tr, focusWhat:tr ? trainWhat(TK) : null, dropped:tr ? basePrio.filter(function(id){ return avoid.indexOf(id) >= 0; }) : [],
     capped:!!((T.maxMin && opts.minutes > T.maxMin) || (T.maxHold && opts.hold > T.maxHold))};
 }
 function weekCoverage(opts){
@@ -2390,7 +2720,7 @@ function weekCoverage(opts){
 
 /* ---------- Stato ---------- */
 var KEY = "riderStretch.v1";
-var DEFAULTS = {days:7, minutes:20, hold:45, tight:"none", sound:true, voice:false, shoulder:false, groin:false, roller:true};
+var DEFAULTS = {days:7, minutes:20, hold:45, tight:"none", sound:true, voice:false, shoulder:false, groin:false, roller:true, posture:false};
 var REV = 3;
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
 var stored = load();
@@ -2398,7 +2728,7 @@ var S = Object.assign({}, DEFAULTS, stored.settings || {});
 var DONE = stored.done || {};
 if ((stored.rev || 1) < 2){ S.shoulder = false; S.groin = false; } /* scheda completa: precauzioni solo se attivate a mano */
 if ((stored.rev || 1) < 3){ S.days = 7; S.minutes = 20; } /* scheda personalizzata: ogni sera, 20 minuti */
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({settings:S, done:DONE, rev:REV, start:START, tests:TESTS})); } catch(e){} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({settings:S, done:DONE, rev:REV, start:START, tests:TESTS, train:TRAINLOG})); } catch(e){} }
 
 function isoWeek(d){
   var x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -2418,6 +2748,22 @@ function isoDate(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).pad
 function parseDate(x){ var p = String(x).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
 var START = (typeof stored.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(stored.start)) ? stored.start : isoDate(MONDAY);
 var TESTS = Array.isArray(stored.tests) ? stored.tests : [];
+/* Allenamenti segnati, per data: {sp:["gym","snow"], gym:"legs"} */
+var TRAINLOG = (stored.train && typeof stored.train === "object" && !Array.isArray(stored.train)) ? stored.train : {};
+function dayDate(i){ var d = new Date(MONDAY); d.setDate(MONDAY.getDate() + i); return isoDate(d); }
+function trainFor(i){ var t = TRAINLOG[dayDate(i)]; return t && Array.isArray(t.sp) && t.sp.length ? t : null; }
+function toggleTrain(i, k){
+  var key = dayDate(i), t = TRAINLOG[key] || {sp:[], gym:"full"};
+  var j = t.sp.indexOf(k);
+  if (j >= 0) t.sp.splice(j, 1); else t.sp.push(k);
+  t.sp.sort(function(a, b){ return TRAIN_SP.indexOf(a) - TRAIN_SP.indexOf(b); });
+  if (t.sp.length) TRAINLOG[key] = t; else delete TRAINLOG[key];
+  var lim = new Date(MONDAY); lim.setDate(lim.getDate() - 7); lim = isoDate(lim);
+  Object.keys(TRAINLOG).forEach(function(x){ if (x < lim) delete TRAINLOG[x]; });
+  save();
+}
+function setGym(i, g){ var t = TRAINLOG[dayDate(i)]; if (!t) return; t.gym = g; save(); }
+function dayPlan(i){ var k = PLANS[S.days][i], tr = trainFor(i); return {key:k || (tr ? "R" : null), train:tr}; }
 var BLOCKS = [
   {name:"Base", color:"#0e8a8f", desc:"Impari gli esercizi e costruisci l'abitudine."},
   {name:"Profondità", color:"#e2461a", desc:"Tenute più lunghe e contrai-rilassa sugli allungamenti chiave: il timer ti dice quando spingere e quando rilasciare."},
@@ -2516,8 +2862,11 @@ function doseText(it, hold){
   if (ex.sides === 2) t += " per lato";
   if (ex.sides === 2 && S.tight !== "none" && !ex.fixed) t += " · +50% a " + SIDE_F[S.tight];
   if (it.pnf) t += " · contrai‑rilassa";
+  else if (hasPhase2(ex)) t += " · cambia a metà";
   return t;
 }
+function hasPhase2(e){ return !!(e && e.half && e.parts && artOf(e.id, 2) !== artOf(e.id, 1)); }
+function refocus(sel){ var b = document.querySelector(sel); if (!b) return; try { b.focus({preventScroll:true}); } catch(e){ try { b.focus(); } catch(e2){} } }
 
 /* ---------- Render: settimana ---------- */
 function renderControls(){
@@ -2536,7 +2885,7 @@ function renderControls(){
   renderTimeVal();
 }
 function renderTimeVal(){
-  $("#timeVal").textContent = S.days + " giorni · " + S.minutes + " min" + (S.roller ? " + rullo" : "") + " · " + S.hold + " s" + (S.tight !== "none" ? " · lato " + S.tight : "") + (S.shoulder || S.groin ? " · protetta" : "");
+  $("#timeVal").textContent = S.days + " giorni · " + S.minutes + " min" + (S.roller ? " + rullo" : "") + (S.posture ? " + postura" : "") + " · " + S.hold + " s" + (S.tight !== "none" ? " · lato " + S.tight : "") + (S.shoulder || S.groin ? " · protetta" : "");
 }
 function renderVoiceCtl(){
   var ok = Voice.available();
@@ -2546,41 +2895,64 @@ function renderVoiceCtl(){
   $("#voiceNote").textContent = ok ? "Annuncia esercizio, lato e cambi." : "Non disponibile su questo dispositivo.";
 }
 function renderPass(){
-  var plan = PLANS[S.days], planned = 0, done = 0, html = "";
+  var planned = 0, done = 0, html = "";
   for (var i = 0; i < 7; i++){
-    var k = plan[i], T = k ? TEMPLATES[k] : null;
+    var dp = dayPlan(i), k = dp.key, T = k ? TEMPLATES[k] : null;
     var d = new Date(MONDAY); d.setDate(MONDAY.getDate() + i);
     var dn = isDone(i) && !!T;
     if (T){ planned++; if (dn) done++; }
     var sel = UI.sel.type === "day" && UI.sel.day === i;
-    html += '<button class="day'+(i === TODAY ? " today" : "")+(dn ? " done" : "")+(T ? "" : " rest")+'" data-day="'+i+'" aria-pressed="'+sel+'" style="--tc:'+(T ? T.color : "var(--ink-2)")+'" aria-label="'+DAYS[i]+" "+d.getDate()+(T ? ", "+T.name : ", riposo")+(dn ? ", fatto" : "")+'">'
+    var code = dp.train ? '<span class="code tr">' + icon(dp.train.sp[0]) + (dp.train.sp.length > 1 ? "+" : "") + '</span>' : '<span class="code">'+(T ? T.short : "—")+'</span>';
+    html += '<button class="day'+(i === TODAY ? " today" : "")+(dn ? " done" : "")+(T ? "" : " rest")+'" data-day="'+i+'" aria-pressed="'+sel+'" style="--tc:'+(T ? T.color : "var(--ink-2)")+'" aria-label="'+DAYS[i]+" "+d.getDate()+(T ? ", "+(dp.train ? trainTitle(dp.train) : T.name) : ", riposo")+(dn ? ", fatto" : "")+'">'
       + '<span class="dn">'+DAYS_SHORT[i]+'</span><span class="dd">'+d.getDate()+'</span>'
-      + '<span class="code">'+(T ? T.short : "—")+'</span><span class="hole">'+(dn ? CHECK : "")+'</span></button>';
+      + code + '<span class="hole">'+(dn ? CHECK : "")+'</span></button>';
   }
   $("#pass").innerHTML = '<div class="pass-head"><span>Pass sett. '+WK.week+'</span><span><b>'+done+'/'+planned+'</b> timbri</span></div><div class="pass-days">'+html+'</div>';
   $("#heroStat").innerHTML = '<b>'+done+'<small>/'+planned+'</small></b><span>sessioni<br>questa settimana</span>';
 }
+/* Oggi: ti sei allenato? e postura ogni giorno */
+function todayBox(day, tr){
+  var dname = DAYS[day].toLowerCase();
+  var q = day === TODAY ? "Oggi ti sei allenato?" : day > TODAY ? "Ti alleni " + dname + "?" : "Ti eri allenato " + dname + "?";
+  var sp = tr ? tr.sp : [];
+  var chips = TRAIN_SP.map(function(k){ return '<button class="chip" data-train="'+k+'" aria-pressed="'+(sp.indexOf(k) >= 0)+'">'+icon(k)+SPORTS[k].name+'</button>'; }).join("");
+  var sub = sp.indexOf("gym") >= 0 ? '<div class="tsub" role="group" aria-label="Cosa hai allenato in palestra"><span>In palestra:</span>'
+    + GYM_PARTS.map(function(g){ return '<button class="chip sm" data-gym="'+g[0]+'" aria-pressed="'+((tr.gym || "full") === g[0])+'">'+g[1]+'</button>'; }).join("") + '</div>' : "";
+  return '<div class="today"><div class="today-q" id="tq">'+q+'</div><div class="chips wrap" role="group" aria-labelledby="tq">'+chips+'</div>'+sub
+    + '<label class="switch" for="optPosture"><input type="checkbox" id="optPosture"'+(S.posture ? " checked" : "")+'><span>Postura ogni giorno<small>3–4 esercizi in più a rotazione: petto, scapole, collo e core.</small></span></label></div>';
+}
+function trainDesc(s, T){
+  var d = "Prima " + (s.rollCount ? "rullo e allungamenti" : "allungamenti") + " per " + listIt(s.focusWhat) + (s.key === "R" ? ", poi tenute di recupero." : ", poi il meglio di «" + T.name + "».");
+  if (s.dropped.length) d += " Tolti oggi, perché quei muscoli hanno già lavorato: " + listIt(s.dropped.map(function(id){ return EX[id].name.toLowerCase(); })) + ".";
+  return d;
+}
 function renderSession(){
   var el = $("#session");
-  var key, day = null;
-  if (UI.sel.type === "day"){ day = UI.sel.day; key = PLANS[S.days][day]; } else { key = UI.sel.key; }
+  var key, day = null, tr = null;
+  if (UI.sel.type === "day"){ day = UI.sel.day; tr = trainFor(day); key = PLANS[S.days][day] || (tr ? "R" : null); } else { key = UI.sel.key; }
+  var tbox = day !== null ? todayBox(day, tr) : "";
+  UI.postSession = null;
   if (!key){
     UI.session = null;
+    var pz = S.posture ? buildSession("Z", S, {postureDay:day}) : null;
+    if (pz && !pz.items.length) pz = null;
+    UI.postSession = pz;
     el.style.setProperty("--tc", "var(--surface-3)");
     el.innerHTML = '<figure class="session-art" style="margin:0">'+fig("respiro", "Recupero", true)+'</figure><div class="session-head"><div class="eyebrow">'+DAYS[day]+(day === TODAY ? " · oggi" : "")+'</div><h2>Giorno libero</h2>'
-      + '<p class="desc">Recupero. Se esci in tavola o ti alleni, fai la mobilità dinamica prima e il defaticamento alla fine.</p></div>'
-      + '<div class="actions"><button class="btn secondary" data-quick="F">Prima dello sport</button><button class="btn secondary" data-quick="P">Dopo lo sport</button></div>';
+      + '<p class="desc">Recupero. Se ti alleni o esci in tavola, segnalo qui sotto: arriva una sessione di recupero per i muscoli che hai usato. Prima di uscire fai la mobilità dinamica.</p>' + tbox + '</div>'
+      + '<div class="actions">' + (pz ? '<button class="btn primary" data-act="start-post">'+PLAY+'Postura del giorno · '+fmtMin(pz.seconds)+' min</button>' : '')
+      + '<button class="btn secondary" data-quick="F">Prima dello sport</button><button class="btn secondary" data-quick="P">Dopo lo sport</button></div>';
     return;
   }
-  var T = TEMPLATES[key], s = buildSession(key, S);
+  var T = TEMPLATES[key], s = buildSession(key, S, day !== null ? {train:tr, postureDay:S.posture ? day : null} : null);
   UI.session = s; UI.sessionDay = day;
   el.style.setProperty("--tc", T.color);
   var allMove = s.items.every(function(it){ return EX[it.id].kind !== "statico"; });
-  var eyebrow = day !== null ? DAYS[day] + (day === TODAY ? " · oggi" : "") + " · " + BLOCKS[s.block - 1].name : "Sessione extra";
+  var eyebrow = day !== null ? DAYS[day] + (day === TODAY ? " · oggi" : "") + " · " + BLOCKS[s.block - 1].name + (s.train ? " · adattata" : "") : "Sessione extra";
   var rows = s.items.map(function(it, n){
     var ex = EX[it.id];
     return '<li><button class="exrow" data-ex="'+ex.id+'"><span class="thumb" style="--ac:'+AREA_COLOR[ex.area]+'"><span class="num">'+(n+1)+'</span>'+fig(ex.id, "")+'</span>'
-      + '<span><span class="exname">'+esc(ex.name)+'</span><span class="exdose">'+doseText(it, s.hold)+(activeWarn(ex) ? ' · <span class="dose-note">nota per te</span>' : '')+'</span></span>'
+      + '<span><span class="exname">'+esc(ex.name)+'</span><span class="exdose">'+doseText(it, s.hold)+(it.post ? ' · <span class="dose-post">postura</span>' : '')+(activeWarn(ex) ? ' · <span class="dose-note">nota per te</span>' : '')+'</span></span>'
       + '<span class="kind '+ex.kind+'">'+KIND_LABEL[ex.kind]+'</span></button></li>';
   }).join("");
   var notes = "";
@@ -2588,14 +2960,17 @@ function renderSession(){
   if (day !== null && s.block === 2) notes += '<p class="note">Blocco Profondità: tenute da '+s.hold+' s. Negli esercizi con contrai-rilassa il timer ti dice quando spingere, sempre a metà forza e senza dolore, e quando rilasciare.</p>';
   if (day !== null && s.block === 3) notes += '<p class="note">Blocco Mobilità attiva: entrano esercizi in cui controlli con i muscoli l\'ampiezza guadagnata.</p>';
   if (s.rollCount) notes += '<p class="note">Si parte con '+(s.rollCount === 1 ? "un esercizio" : s.rollCount+" esercizi")+(s.items.some(function(it){ return it.roll && it.id === "palla"; }) ? ' di automassaggio, pallina e rullo' : ' sul foam roller')+', circa '+fmtMin(s.rollSeconds)+' minuti in più dei '+s.minutes+' scelti: sciolgono i muscoli che allunghi subito dopo. Puoi toglierli in Personalizza.</p>';
-  if (s.omitted > 0) notes += '<p class="note">Con '+s.minutes+' minuti restano i '+(s.items.length - (s.rollCount || 0))+' esercizi più importanti di oggi. Altri '+s.omitted+' entrano con più tempo o tenute più brevi.</p>';
+  if (s.postCount) notes += '<p class="note">Postura ogni giorno: '+s.postCount+(s.postCount === 1 ? ' esercizio' : ' esercizi')+' in più, segnati «postura», circa '+fmtMin(s.postSeconds)+' minuti.</p>';
+  else if (S.posture && day !== null) notes += '<p class="note">Postura ogni giorno: oggi la sessione contiene già gli esercizi per la postura.</p>';
+  if (s.train) notes += '<p class="note">Sessione adattata all\'allenamento. Se non ti sei allenato, togli la scelta in «'+(day === TODAY ? 'Oggi ti sei allenato?' : 'Ti alleni?')+'»: torna la sessione prevista.</p>';
+  else if (s.omitted > 0) notes += '<p class="note">Con '+s.minutes+' minuti restano i '+(s.items.length - (s.rollCount || 0) - (s.postCount || 0))+' esercizi più importanti di oggi. Altri '+s.omitted+' entrano con più tempo o tenute più brevi.</p>';
   notes += '<p class="note">Ordine pensato per cambiare posizione il meno possibile.</p>';
   var doneBtn = day !== null ? '<button class="btn secondary" data-act="toggle-done" aria-pressed="'+isDone(day)+'">'+(isDone(day) ? CHECK + "Fatta" : "Segna come fatta")+'</button>' : "";
   var guard = (S.shoulder || S.groin) ? '<button class="guard" data-act="show-cautions">'+SHIELD+'Versione protetta: '+cautionLabel()+'</button>' : '';
   var first = EX[s.items[0].id];
   el.innerHTML = '<figure class="session-art" style="margin:0">'+fig(first.id, "Primo esercizio: "+first.name, true)+'<figcaption>Si parte con: '+esc(first.name)+'</figcaption></figure>'
-    + '<div class="session-head"><div class="eyebrow">'+eyebrow+'</div><h2>'+esc(T.name)+'</h2><p class="desc">'+esc(descFor(T))+'</p>'
-    + '<div class="sports">'+T.sports.map(sportChip).join("")+'</div>'+guard+'</div>'
+    + '<div class="session-head"><div class="eyebrow">'+eyebrow+'</div><h2>'+esc(s.train ? trainTitle(s.train) : T.name)+'</h2><p class="desc">'+esc(s.train ? trainDesc(s, T) : descFor(T))+'</p>'
+    + (day === null ? '<div class="sports">'+T.sports.map(sportChip).join("")+'</div>' : '')+guard+tbox+'</div>'
     + '<div class="stats"><div class="stat"><b>'+fmtMin(s.seconds)+'</b><span>minuti</span></div><div class="stat"><b>'+s.items.length+'</b><span>esercizi</span></div>'
     + '<div class="stat"><b>'+(allMove ? exDur({kind:"dinamico"}, s.hold, false) : s.hold)+' s</b><span>'+(allMove ? "per esercizio" : "per tenuta")+'</span></div></div>'
     + '<div class="actions"><button class="btn primary" data-act="start">'+PLAY+'Avvia sessione</button>'+doneBtn+'</div>'
@@ -2797,8 +3172,11 @@ function openSheet(id){
   var e = EX[id]; if (!e) return;
   UI.lastFocus = document.activeElement;
   stopTestFigs();
-  var d = exDur(e, S.hold, false);
-  $("#sheetPanel").innerHTML = '<div class="sheet-fig" style="--ac:'+AREA_COLOR[e.area]+'"><div id="sheetFig"></div>'+figLegend(e)+'<button class="sheet-close" data-act="close-sheet" aria-label="Chiudi">'+CLOSE+'</button></div>'
+  var d = exDur(e, S.hold, false), two = hasPhase2(e);
+  clearTimeout(UI.sheetAuto);
+  $("#sheetPanel").innerHTML = '<div class="sheet-fig'+(two ? " two" : "")+'" style="--ac:'+AREA_COLOR[e.area]+'"><div id="sheetFig"></div>'+figLegend(e)
+    + (two ? '<div class="ph-tabs" role="group" aria-label="Le due metà dell\'esercizio">' + e.parts.map(function(p, i){ return '<button data-act="sheet-phase" data-phase="'+(i + 1)+'" aria-pressed="'+(i === 0)+'"><i>'+(i + 1)+'</i>'+esc(p)+'</button>'; }).join("") + '</div>' : '')
+    + '<button class="sheet-close" data-act="close-sheet" aria-label="Chiudi">'+CLOSE+'</button></div>'
     + '<div class="sheet-body"><div><h2 id="sheetTitle">'+esc(e.name)+'</h2><div class="tags"><span class="kind '+e.kind+'">'+KIND_LABEL[e.kind]+'</span>'
     + (e.soft ? '<span class="tag">Versione protetta</span>' : '') + (e.rehab ? '<span class="tag">Rinforzo</span>' : '')
     + '<span class="tag">'+(e.sides === 2 ? "Per lato" : "Unico")+'</span><span class="tag">'+esc(e.equip)+'</span><span class="tag">'+fmtSec(d)+(e.sides === 2 ? " per lato" : "")+'</span></div></div>'
@@ -2806,17 +3184,37 @@ function openSheet(id){
     + '<div class="block"><h3>'+(e.kind === "attivazione" ? "Cosa lavora" : "Dove lo senti")+'</h3><p>'+esc(e.muscles)+'</p></div>'
     + '<div class="block"><h3>Perché ti serve</h3><p>'+esc(e.why)+'</p><div class="sports">'+SPORT_ORDER.filter(function(k){ return e.sports.indexOf(k) >= 0; }).map(sportChip).join("")+'</div></div>'
     + '<div class="block"><h3>Come si fa</h3><ol class="steps">'+e.steps.map(function(x){ return "<li><span>"+esc(x)+"</span></li>"; }).join("")+'</ol></div>'
+    + (two ? '<div class="halfbox"><span>A metà tempo cambia posizione</span>'+esc(e.half)+' Nel timer il disegno passa da solo alla seconda posizione, con un segnale.</div>' : '')
     + '<div class="cuebox"><span>Da ricordare</span>'+esc(e.cue)+'</div>'
     + '<div class="block"><h3>Errori da evitare</h3><ul class="errs">'+e.mistakes.map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("")+'</ul></div>'
     + '<div class="vari"><div><b>Più facile</b>'+esc(e.easier)+'</div><div><b>Più difficile</b>'+esc(e.harder)+'</div></div>'
     + '<button class="btn primary" data-act="start-one" data-id="'+e.id+'">'+PLAY+'Prova solo questo</button></div>';
   $("#sheet").hidden = false;
-  FigAnim.mount($("#sheetFig"), e.id, {label:"Illustrazione: " + e.name, ar:1.6});
+  UI.sheetEx = e.id; UI.sheetManual = false;
+  sheetPhase(1, true);
+  if (two) sheetAutoNext();
   document.body.classList.add("noscroll");
   var c = $(".sheet-close"); if (c) c.focus();
   $("#sheetPanel").scrollTop = 0;
 }
+/* Le due metà nella scheda: partono da sole a turno finché non ne scegli una */
+function sheetPhase(n, auto){
+  var e = EX[UI.sheetEx]; if (!e) return;
+  UI.sheetPhase = n;
+  FigAnim.mount($("#sheetFig"), e.id, {label:"Illustrazione: " + e.name + (n === 2 ? ", seconda metà" : ""), ar:1.6, phase:n, swap:!auto || n === 2});
+  [].forEach.call(document.querySelectorAll(".ph-tabs button"), function(b){ b.setAttribute("aria-pressed", String(+b.dataset.phase === n)); });
+}
+function sheetAutoNext(){
+  clearTimeout(UI.sheetAuto);
+  if (REDUCED_MOTION || UI.sheetManual) return;
+  var a = artOf(UI.sheetEx, UI.sheetPhase), tot = a ? F3.timeline(a).tot : 4;
+  UI.sheetAuto = setTimeout(function(){
+    if ($("#sheet").hidden || UI.sheetManual) return;
+    sheetPhase(UI.sheetPhase === 1 ? 2 : 1, true); sheetAutoNext();
+  }, Math.max(5000, Math.min(8000, tot*1000 + 1500)));
+}
 function closeSheet(){
+  clearTimeout(UI.sheetAuto);
   if ($("#sheet").hidden) return;
   var sf = $("#sheetFig"); if (sf) FigAnim.stop(sf);
   stopTestFigs();
@@ -2895,10 +3293,10 @@ function buildSteps(s){
     var ex = EX[it.id];
     for (var k = 1; k <= it.sets; k++){
       var sides = ex.sides === 2 ? sideOrder(s.tight) : [null];
-      steps.push({type:"prep", ex:it.id, idx:idx, set:k, sets:it.sets, side:sides[0], pnf:!!it.pnf, dur:k === 1 ? PREP : GAP});
+      steps.push({type:"prep", ex:it.id, idx:idx, set:k, sets:it.sets, side:sides[0], pnf:!!it.pnf, post:!!it.post, dur:k === 1 ? PREP : GAP});
       sides.forEach(function(sd, j){
-        if (j > 0) steps.push({type:"switch", ex:it.id, idx:idx, set:k, sets:it.sets, side:sd, pnf:!!it.pnf, dur:SWITCH});
-        steps.push({type:"hold", ex:it.id, idx:idx, set:k, sets:it.sets, side:sd, pnf:!!it.pnf, dur:exDur(ex, s.hold, !!sd && sd === s.tight)});
+        if (j > 0) steps.push({type:"switch", ex:it.id, idx:idx, set:k, sets:it.sets, side:sd, pnf:!!it.pnf, post:!!it.post, dur:SWITCH});
+        steps.push({type:"hold", ex:it.id, idx:idx, set:k, sets:it.sets, side:sd, pnf:!!it.pnf, post:!!it.post, dur:exDur(ex, s.hold, !!sd && sd === s.tight)});
       });
     }
   });
@@ -2953,19 +3351,42 @@ function cue(st){
     tone(1318, 220); buzz(120);
   }
 }
+function plMirror(st, ex, phase){ var a = artOf(st.ex, phase); return !!(a && st.side && ex.sides === 2 && ((st.side === "sx") !== (a.side === "L"))); }
+function renderParts(st, n, go){
+  var ex = EX[st.ex], el = $("#plParts");
+  if (!hasPhase2(ex) || st.pnf){ el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.setAttribute("aria-label", "Prima metà: " + ex.parts[0] + ". Seconda metà: " + ex.parts[1] + ".");
+  el.innerHTML = ex.parts.map(function(p, i){ return '<span class="'+(i + 1 === n ? "on" + (go ? " go" : "") : "")+'"><i>'+(i + 1)+'</i>'+esc(p)+'</span>'; }).join('<b aria-hidden="true">›</b>');
+}
+function phaseLabel(st, ex){
+  return st.type === "hold" ? (ex.kind === "statico" ? "Tieni" : ex.kind === "dinamico" ? "Muoviti" : ex.kind === "rullo" ? "Scorri" : "Attiva")
+    : st.type === "switch" ? "Cambia lato" : (st.set > 1 ? "Serie " + st.set : "Preparati");
+}
+/* Cambio a metà: per 3 secondi l'etichetta sotto il disegno dice "Cambia posizione" */
+function plChange(){
+  var ph = $("#plPhase"), i = PL.i;
+  ph.textContent = "Cambia posizione"; ph.className = "pl-phase change";
+  clearTimeout(PL.flashT);
+  PL.flashT = setTimeout(function(){
+    if (PL.i !== i || PL.finished) return;
+    var st = PL.steps[PL.i]; ph.textContent = phaseLabel(st, EX[st.ex]); ph.className = "pl-phase hold";
+  }, 3000);
+}
 function renderStep(){
   var st = PL.steps[PL.i], ex = EX[st.ex];
-  var art = artOf(st.ex), mir = !!(art && st.side && ex.sides === 2 && ((st.side === "sx") !== (art.side === "L")));
-  FigAnim.mount($("#plFig"), st.ex, {label:"Illustrazione: " + ex.name, mode:st.type === "hold" && ex.kind === "statico" ? "hold" : "loop", mirror:mir, ar:1.43});
-  var phase = st.type === "hold" ? (ex.kind === "statico" ? "Tieni" : ex.kind === "dinamico" ? "Muoviti" : ex.kind === "rullo" ? "Scorri" : "Attiva")
-    : st.type === "switch" ? "Cambia lato" : (st.set > 1 ? "Serie " + st.set : "Preparati");
+  FigAnim.mount($("#plFig"), st.ex, {label:"Illustrazione: " + ex.name, mode:st.type === "hold" && ex.kind === "statico" ? "hold" : "loop", mirror:plMirror(st, ex, 1), ar:1.43, swap:true});
+  renderParts(st, 1);
+  clearTimeout(PL.flashT);
+  $("#plTick").style.display = (st.type === "hold" && hasPhase2(ex) && !st.pnf) ? "" : "none"; /* tacca a metà del cerchio: lì cambia posizione */
+  var phase = phaseLabel(st, ex);
   var hold = st.type === "hold";
   $("#plPhase").textContent = phase;
   $("#plPhase").className = "pl-phase " + (hold ? "hold" : "prep");
   $("#player").className = "player ph-" + (hold ? "hold" : "prep");
   $("#plRing").className = "pl-ring " + (hold ? "hold" : "prep");
-  $("#plName").textContent = ex.name;
-  $("#plSide").textContent = sideLabel(ex, st.side) + (st.sets > 1 ? " · serie " + st.set + " di " + st.sets : "") + (st.pnf ? " · contrai-rilassa" : "");
+  $("#plName").textContent = ex.name; fitName();
+  $("#plSide").textContent = sideLabel(ex, st.side) + (st.sets > 1 ? " · serie " + st.set + " di " + st.sets : "") + (st.pnf ? " · contrai-rilassa" : "") + (st.post ? " · postura" : "");
   var w = activeWarn(ex);
   $("#plCue").className = "pl-cue";
   $("#plCue").textContent = (st.type === "prep" && st.set === 1 && w) ? w
@@ -2975,6 +3396,13 @@ function renderStep(){
   var nxt = null;
   for (var j = PL.i + 1; j < PL.steps.length; j++){ if (PL.steps[j].idx !== st.idx){ nxt = PL.steps[j]; break; } }
   $("#plNext").textContent = nxt ? "Poi: " + EX[nxt.ex].name : "Ultimo esercizio";
+}
+/* Nome nel timer: al massimo due righe; se non ci sta, carattere più piccolo (mai sotto i 20 px) */
+function fitName(){
+  var el = $("#plName"); if (!el) return;
+  var fs = el.textContent.length > 22 ? 28 : 32;
+  el.style.fontSize = fs + "px";
+  while (fs > 20 && el.getBoundingClientRect().height > fs*1.02*2 + 2){ fs -= 2; el.style.fontSize = fs + "px"; }
 }
 function renderTick(){
   var st = PL.steps[PL.i], rem = Math.max(0, PL.remain), whole = Math.ceil(rem/1000);
@@ -2993,6 +3421,9 @@ function renderTick(){
     if (ph !== PL.pnfPh){
       PL.pnfPh = ph;
       $("#plCue").className = "pl-cue" + (ph.charAt(0) === "c" ? " push" : "");
+      FigAnim.push($("#plFig"), ph.charAt(0) === "c");
+      $("#plPhase").textContent = ph.charAt(0) === "c" ? "Spingi" : ph.charAt(0) === "r" ? "Rilascia" : "Tieni";
+      $("#plPhase").className = "pl-phase " + (ph.charAt(0) === "c" ? "push" : "hold");
       if (ph.charAt(0) === "c"){ $("#plCue").textContent = "Spingi: " + ex.pnfCue; tone(988, 140); tone(988, 140, 0.18); buzz([50, 50, 50]); Voice.say("Spingi"); }
       else if (ph.charAt(0) === "r"){ $("#plCue").textContent = "Rilascia, espira e vai un filo più a fondo."; tone(784, 220); buzz(60); Voice.say("Rilascia e vai più a fondo"); }
     }
@@ -3001,6 +3432,12 @@ function renderTick(){
     PL.halfDone = true;
     $("#plCue").textContent = ex.half;
     tone(1046, 150); buzz(80); Voice.say(ex.half);
+    if (hasPhase2(ex)){
+      /* Seconda metà: il disegno passa alla nuova posizione (le tenute mostrano il passaggio e poi restano ferme) */
+      FigAnim.mount($("#plFig"), st.ex, {phase:2, label:"Illustrazione: " + ex.name + ", seconda metà", mode:ex.kind === "statico" ? "hold" : "loop", enter:ex.kind === "statico", mirror:plMirror(st, ex, 2), ar:1.43, swap:true});
+      renderParts(st, 2, true);
+      plChange();
+    }
   }
 }
 function renderPlay(){
@@ -3032,17 +3469,35 @@ function addTime(){
   if (PL.running) PL.endAt += 15000;
   renderTick();
 }
+function weekStamps(){
+  var out = {done:0, planned:0, days:[]};
+  for (var i = 0; i < 7; i++){ var p = !!dayPlan(i).key, d = p && isDone(i); out.days.push({planned:p, done:d}); if (p){ out.planned++; if (d) out.done++; } }
+  return out;
+}
 function finish(){
   FigAnim.stop($("#plFig"));
   clearTimeout(PL.timer); PL.running = false; PL.finished = true; releaseWake();
   tone(784, 160); tone(988, 160, 0.18); tone(1318, 320, 0.36); buzz([120, 80, 200]);
   Voice.say("Sessione completata. Ottimo lavoro.");
-  var day = PL.meta.day;
-  if (typeof day === "number"){ setDone(day, true); }
+  var day = PL.meta.day, isDay = typeof day === "number";
+  if (isDay){ setDone(day, true); }
   $("#plBar").style.width = "100%";
+  $("#plCount").textContent = "Fatto";
   $("#plMain").hidden = true; $("#plDone").hidden = false; $("#player").className = "player ph-done";
-  $("#plDoneTxt").textContent = PL.nEx + (PL.nEx === 1 ? " esercizio" : " esercizi") + " in " + fmtMin(PL.totalMs/1000) + " minuti."
-    + (typeof day === "number" ? " " + DAYS[day] + " timbrato nel pass settimanale." : "");
+  $("#plDoneTxt").textContent = isDay ? DAYS[day] + " timbrato nel pass settimanale." : "Ottimo lavoro.";
+  var wk = weekStamps(), stats = [[PL.nEx, PL.nEx === 1 ? "esercizio" : "esercizi"], [fmtMin(PL.totalMs/1000), "minuti"]];
+  if (isDay) stats.push([wk.done + "<small>/" + wk.planned + "</small>", "timbri"]);
+  var ds = $("#plDoneStats");
+  ds.style.setProperty("--n", stats.length);
+  ds.innerHTML = stats.map(function(x){ return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join("");
+  var dw = $("#plDoneWeek");
+  dw.hidden = !isDay;
+  dw.innerHTML = isDay ? wk.days.map(function(x, i){
+    return '<span class="'+(x.planned ? (x.done ? "ok" : "") : "off")+(i === day ? " now" : "")+'">'+DAYS_SHORT[i].charAt(0)+'<i>'+(x.done ? CHECK : x.planned ? "" : "–")+'</i></span>';
+  }).join("") : "";
+  var nx = $("#plDoneNext"), nd = isDay && day === TODAY && day < 6 ? day + 1 : null, np = nd !== null ? dayPlan(nd) : null;
+  nx.hidden = !np;
+  if (np) nx.innerHTML = "Domani: <b>" + esc(np.key ? (np.train ? trainTitle(np.train) : TEMPLATES[np.key].name) : "giorno libero") + "</b>";
   renderWeek();
   var c = $("#plDone .btn"); if (c) c.focus();
 }
@@ -3064,12 +3519,24 @@ function setTab(t){
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-act],[data-day],[data-quick],[data-ex],[data-tab],[data-area],[data-sport]");
+  var t = e.target.closest("[data-act],[data-day],[data-quick],[data-ex],[data-tab],[data-area],[data-sport],[data-train],[data-gym]");
   if (!t){
     if (e.target.id === "sheet") closeSheet();
     return;
   }
   if (t.dataset.tab){ setTab(t.dataset.tab); return; }
+  if (t.dataset.train){
+    if (UI.sel.type !== "day") return;
+    var tk = t.dataset.train;
+    toggleTrain(UI.sel.day, tk); renderPass(); renderSession(); refocus('[data-train="' + tk + '"]');
+    return;
+  }
+  if (t.dataset.gym){
+    if (UI.sel.type !== "day") return;
+    var gk = t.dataset.gym;
+    setGym(UI.sel.day, gk); renderSession(); refocus('[data-gym="' + gk + '"]');
+    return;
+  }
   if (t.dataset.day !== undefined){ UI.sel = {type:"day", day:+t.dataset.day}; renderPass(); renderSession(); renderExtras(); return; }
   if (t.dataset.quick){
     UI.sel = {type:"quick", key:t.dataset.quick}; renderPass(); renderSession(); renderExtras();
@@ -3081,6 +3548,8 @@ document.addEventListener("click", function(e){
   if (t.dataset.sport){ UI.sport = t.dataset.sport; renderLib(); return; }
   switch (t.dataset.act){
     case "start": if (UI.session) startSession(UI.session, {day:UI.sel.type === "day" ? UI.sel.day : null}); break;
+    case "start-post": if (UI.postSession) startSession(UI.postSession, {day:null}); break;
+    case "sheet-phase": UI.sheetManual = true; clearTimeout(UI.sheetAuto); sheetPhase(+t.dataset.phase); break;
     case "start-one":
       var id = t.dataset.id;
       startSession({key:null, items:[{id:id, sets:1}], seconds:0, hold:S.hold, tight:S.tight}, {day:null});
@@ -3113,6 +3582,7 @@ document.addEventListener("change", function(e){
     if (UI.tab === "lib") renderLib();
   }
   else if (el.id === "optRoller"){ S.roller = el.checked; save(); renderTimeVal(); renderWeek(); }
+  else if (el.id === "optPosture"){ S.posture = el.checked; save(); renderTimeVal(); renderSession(); refocus("#optPosture"); }
   else if (el.id === "optSound"){ S.sound = el.checked; save(); if (S.sound) ensureAudio(); }
   else if (el.id === "optVoice"){ S.voice = el.checked; save(); if (S.voice) Voice.say("Guida vocale attiva."); }
 });
@@ -3126,6 +3596,7 @@ document.addEventListener("keydown", function(e){
   }
   if (!$("#sheet").hidden && e.key === "Escape"){ closeSheet(); }
 });
+window.addEventListener("resize", function(){ if (!$("#player").hidden && !$("#plMain").hidden) fitName(); });
 document.addEventListener("visibilitychange", function(){
   if (document.visibilityState === "visible" && !$("#player").hidden && PL.running){ requestWake(); loop(); }
 });
