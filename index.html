@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Rider Stretch</title>
-<meta name="claude:search" content="App di stretching e mobilità per sport da tavola (snowboard, surf, skate, wakeboard) e palestra, con scheda settimanale, percorso a blocchi e timer guidato. Si sceglie quanto tempo dedicare, si segna se ci si è allenati e si segue la sessione del giorno con figure animate che mostrano ogni esercizio, anche quando a metà tempo cambia posizione. Grafica scura con montagne e onde e un pass settimanale da timbrare, simile a un coach di mobilità o a un'app di allenamento.">
+<meta name="claude:search" content="App di stretching e mobilità per sport da tavola (snowboard, surf, skate, wakeboard) e palestra, con scheda settimanale, percorso a blocchi e timer guidato. Si sceglie quanto tempo dedicare, si segna se ci si è allenati e si segue la sessione del giorno con figure animate che mostrano ogni esercizio, anche quando a metà tempo cambia posizione. Grafica scura con montagne e onde, un pass settimanale da timbrare e un diario a calendario delle sessioni fatte, simile a un coach di mobilità.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f2430">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -105,7 +105,7 @@ p{margin:0}
 
 /* Tab */
 .tabs{position:sticky;top:0;z-index:30;display:flex;gap:6px;margin:0 -16px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-.tab{flex:1;padding:9px 0 10px;border-radius:11px;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.tab{flex:1 1 auto;padding:9px 0 10px;border-radius:11px;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 
 /* Pannello tempo */
@@ -162,6 +162,11 @@ details.more[open] summary::before{transform:rotate(45deg)}
 .rest .hole{visibility:hidden}
 .done .hole{background:var(--sea);border:0;color:#fff}
 .hole svg{width:12px;height:12px}
+.part .hole{border:0;background:conic-gradient(var(--sea) var(--p,50%),var(--surface-3) 0)}
+.pass-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:8px 16px;border-top:1px solid var(--line);text-align:left;font-size:14px;color:var(--ink-2)}
+.pass-foot b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pass-foot .go{flex:none;font-weight:700;color:var(--accent-text)}
+.pass-foot.alert b{color:var(--accent-text)}
 
 /* Percorso a blocchi */
 .path{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;box-shadow:var(--shadow);display:grid;gap:10px}
@@ -261,6 +266,59 @@ details.more[open] summary::before{transform:rotate(45deg)}
 .extra span.meta{font-size:12px;color:var(--ink-2)}
 .extra[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink),var(--shadow)}
 @media (max-width:420px){.extra-grid{grid-template-columns:1fr}.extra{flex-direction:row;align-items:stretch}.extra .thumb{width:112px;flex:none}.extra-body{border-top:0;border-left:3px solid var(--tc);align-content:center}}
+
+/* Sessione lasciata a metà */
+.resume{display:grid;gap:8px;margin:14px 16px 0;padding:12px;border-radius:14px;background:var(--sea-soft);font-size:14px}
+.resume b{display:block;font-size:16px}
+.rbar{height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:4px;background:var(--sea)}
+.did .num{background:var(--sea);color:var(--surface)}
+.num svg{width:12px;height:12px}
+
+/* Diario */
+.diary{margin-top:16px;display:grid;gap:16px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.dcard h3{font-size:24px;font-weight:800;text-transform:uppercase}
+.dcard.rec{background:var(--sea-soft);border-color:transparent;display:grid;gap:12px}
+.dcard.rec .btn{min-height:48px;font-size:18px}
+.dcard.rec .btn.secondary{background:var(--surface)}
+.dcard.rec .actions{padding:0}
+.diary .stats{padding:0}
+.diary .stat{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h2{font-size:26px;font-weight:800;text-transform:uppercase;text-align:center}
+.cal-head .iconbtn{background:var(--surface-2);border:0}
+.cal-head .iconbtn:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px}
+.cal i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-2);text-align:center;padding:4px 0 6px}
+.cd{position:relative;height:46px;display:grid;place-items:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;background-repeat:no-repeat;background-position:center}
+.cd span{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.cd.jl{margin-left:-1px;padding-left:1px;background-image:linear-gradient(var(--sea-soft),var(--sea-soft));background-size:50% 36px;background-position:left center}
+.cd.jr{background-image:linear-gradient(var(--sea-soft),var(--sea-soft));background-size:50% 36px;background-position:right center}
+.cd.jl.jr{background-size:100% 36px;background-position:center}
+.cd.ok span{background:var(--sea);color:var(--surface);font-weight:700}
+.cd.half span{background:radial-gradient(circle,var(--surface) 0 13.5px,transparent 14px),conic-gradient(var(--sea) var(--p,50%),var(--surface-3) 0)}
+.cd.xtra::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+.cd.now span{outline:2px solid var(--accent);outline-offset:1px}
+.cd[aria-pressed="true"] span{outline:3px solid var(--ink);outline-offset:1px}
+.cd:disabled{color:var(--ink-2);opacity:.5;cursor:default}
+.cal-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.cal-key span{display:inline-flex;align-items:center;gap:5px}
+.cal-key u{width:12px;height:12px;border-radius:50%;background:var(--sea);text-decoration:none}
+.cal-key u.h{background:conic-gradient(var(--sea) 50%,var(--surface-3) 0)}
+.cal-key u.x{width:6px;height:6px;background:var(--accent)}
+.dd-box{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.dd-box h4{margin:0;font-size:16px;font-weight:700}
+.dd-row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.dd-row > i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--surface-2);color:var(--ink-2)}
+.dd-row > i.ok{background:var(--sea);color:var(--surface)}
+.dd-row > i.half{background:conic-gradient(var(--sea) var(--p,50%),var(--surface-3) 0)}
+.dd-row > i svg{width:13px;height:13px}
+.dd-row b{display:block;font-weight:600;line-height:1.3}
+.dd-row span{display:block;font-size:13px;color:var(--ink-2)}
+.dd-box .btn{flex:none;min-height:48px;font-size:18px;width:100%}
+.dnote{font-size:13px;color:var(--ink-2)}
+.dnote.alert{color:var(--accent-text);font-weight:600;font-size:14px}
 
 /* Copertura */
 .coverage{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;box-shadow:var(--shadow)}
@@ -448,15 +506,15 @@ details.more[open] summary::before{transform:rotate(45deg)}
 .halfbox{background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-weight:600}
 .halfbox span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);font-weight:700;margin-bottom:2px}
 /* Oggi: allenamento e postura */
-.today{display:grid;gap:10px;margin-top:14px;padding:12px;border-radius:14px;background:var(--surface-2)}
-.today-q{font-weight:700;font-size:15px}
+.tbox{display:grid;gap:10px;margin-top:14px;padding:12px;border-radius:14px;background:var(--surface-2)}
+.tbox-q{font-weight:700;font-size:15px}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
-.today .chip{background:var(--surface)}
-.today .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.today .chip .ic{width:15px;height:15px}
+.tbox .chip{background:var(--surface)}
+.tbox .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tbox .chip .ic{width:15px;height:15px}
 .tsub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
 .chip.sm{padding:5px 11px;font-size:13px}
-.today .switch{padding-top:10px;border-top:1px dashed var(--surface-3)}
+.tbox .switch{padding-top:10px;border-top:1px dashed var(--surface-3)}
 .dose-post{color:var(--violet);font-weight:700}
 .code.tr{display:inline-flex;align-items:center;gap:1px;padding:1px 4px}
 .code .ic{width:13px;height:13px}
@@ -530,6 +588,7 @@ details.more[open] summary::before{transform:rotate(45deg)}
   </header>
   <nav class="tabs" role="tablist" aria-label="Sezioni">
     <button class="tab" role="tab" id="tab-week" aria-controls="view-week" aria-selected="true" data-tab="week">Settimana</button>
+    <button class="tab" role="tab" id="tab-diary" aria-controls="view-diary" aria-selected="false" data-tab="diary">Diario</button>
     <button class="tab" role="tab" id="tab-lib" aria-controls="view-lib" aria-selected="false" data-tab="lib">Esercizi</button>
     <button class="tab" role="tab" id="tab-guide" aria-controls="view-guide" aria-selected="false" data-tab="guide">Guida</button>
   </nav>
@@ -621,6 +680,10 @@ details.more[open] summary::before{transform:rotate(45deg)}
       <section class="coverage" id="coverage" aria-labelledby="covTitle"></section>
     </section>
 
+    <section id="view-diary" role="tabpanel" aria-labelledby="tab-diary" hidden>
+      <div class="diary" id="diary"></div>
+    </section>
+
     <section id="view-lib" role="tabpanel" aria-labelledby="tab-lib" hidden>
       <div class="lib-head">
         <div class="chips" id="areaChips" role="group" aria-label="Filtra per zona"></div>
@@ -637,6 +700,7 @@ details.more[open] summary::before{transform:rotate(45deg)}
           <h3>Come usarla</h3>
           <p>Scegli giorni, minuti e durata di ogni esercizio: la sessione del giorno si adatta da sola. Con poco tempo restano gli esercizi più importanti, con più tempo arriva una seconda serie sulle zone chiave.</p>
           <p>Premi <b>Avvia sessione</b>: il timer ti guida con conto alla rovescia, cambio lato e segnali sonori. A fine sessione il giorno viene timbrato nel pass.</p>
+          <p><b>Si salva da sola.</b> Ogni esercizio finito resta salvato subito: se chiudi prima della fine riprendi da dove eri, e il giorno è timbrato se hai fatto almeno metà degli esercizi. Nel <b>Diario</b> restano tutte le sessioni, anche quelle extra, e puoi segnare a mano i giorni passati.</p>
           <p><b>Ti sei allenato?</b> Segnalo nella sessione del giorno (palestra, snowboard, surf, skate o wake): la sessione parte con rullo e allungamenti per i muscoli che hai usato e toglie il rinforzo che hanno già fatto. Puoi segnarlo anche in anticipo, per esempio il sabato in tavola.</p>
           <p><b>Postura ogni giorno</b> aggiunge a ogni sessione 3–4 esercizi a rotazione per petto, scapole, collo e core, senza doppioni con quelli già previsti.</p>
           <p><b>Esercizi che cambiano a metà tempo</b> (polpaccio, polsi, rullo e altri): nella scheda vedi le due posizioni, nel timer il disegno cambia da solo con un segnale. Nel contrai-rilassa una freccia gialla indica dove spingere.</p>
@@ -2719,16 +2783,32 @@ function weekCoverage(opts){
 }
 
 /* ---------- Stato ---------- */
-var KEY = "riderStretch.v1";
+var KEY = "riderStretch.v1", LKEY = "riderStretch.diario";
 var DEFAULTS = {days:7, minutes:20, hold:45, tight:"none", sound:true, voice:false, shoulder:false, groin:false, roller:true, posture:false};
-var REV = 3;
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
-var stored = load();
-var S = Object.assign({}, DEFAULTS, stored.settings || {});
-var DONE = stored.done || {};
+var REV = 4;
+function isObj(x){ return !!x && typeof x === "object" && !Array.isArray(x); }
+function has(o, k){ return typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k); }
+function readKey(k){ try { var x = JSON.parse(localStorage.getItem(k)); return isObj(x) ? x : {}; } catch(e){ return {}; } }
+/* Il browser salva davvero? In incognito o con i dati bloccati no: in quel caso l'app lo dice invece di far finta di niente */
+var STORE_OK = (function(){
+  try { localStorage.setItem("riderStretch.prova", "1"); var ok = localStorage.getItem("riderStretch.prova") === "1"; localStorage.removeItem("riderStretch.prova"); return ok; } catch(e){ return false; }
+})();
+var stored = readKey(KEY), kept = readKey(LKEY);
+function cleanSettings(o){
+  var r = Object.assign({}, DEFAULTS);
+  if (!isObj(o)) return r;
+  if (has(PLANS, String(o.days))) r.days = +o.days;
+  if ([5,10,15,20,30,45].indexOf(+o.minutes) >= 0) r.minutes = +o.minutes;
+  if (HOLD_STEPS.indexOf(+o.hold) >= 0) r.hold = +o.hold;
+  if (o.tight === "sx" || o.tight === "dx") r.tight = o.tight;
+  ["sound","voice","shoulder","groin","roller","posture"].forEach(function(k){ if (typeof o[k] === "boolean") r[k] = o[k]; });
+  return r;
+}
+var S = cleanSettings(stored.settings);
 if ((stored.rev || 1) < 2){ S.shoulder = false; S.groin = false; } /* scheda completa: precauzioni solo se attivate a mano */
 if ((stored.rev || 1) < 3){ S.days = 7; S.minutes = 20; } /* scheda personalizzata: ogni sera, 20 minuti */
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({settings:S, done:DONE, rev:REV, start:START, tests:TESTS, train:TRAINLOG})); } catch(e){} }
+/* Ora dell'ultima modifica alle impostazioni: tra due copie vince la più recente (0 = mai toccate) */
+var SAT = typeof stored.sat === "number" ? stored.sat : stored.settings ? 2 : 0;
 
 function isoWeek(d){
   var x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -2737,19 +2817,25 @@ function isoWeek(d){
   var y0 = new Date(Date.UTC(x.getUTCFullYear(), 0, 1));
   return {year:x.getUTCFullYear(), week:Math.ceil(((x - y0)/86400000 + 1)/7)};
 }
-var NOW = new Date();
-var TODAY = (NOW.getDay() + 6) % 7;
-var WK = isoWeek(NOW);
-var WEEK_KEY = WK.year + "-W" + WK.week;
-var MONDAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - TODAY);
+/* Il giorno non si legge una volta sola all'apertura: sul telefono l'app può restare aperta per giorni (vedi syncClock) */
+var NOW, TODAY, WK, MONDAY;
+function setClock(d){
+  NOW = d; TODAY = (d.getDay() + 6) % 7; WK = isoWeek(d);
+  MONDAY = new Date(d.getFullYear(), d.getMonth(), d.getDate() - TODAY);
+}
+setClock(new Date());
 
 /* ---------- Percorso a blocchi ---------- */
 function isoDate(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function parseDate(x){ var p = String(x).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
-var START = (typeof stored.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(stored.start)) ? stored.start : isoDate(MONDAY);
-var TESTS = Array.isArray(stored.tests) ? stored.tests : [];
-/* Allenamenti segnati, per data: {sp:["gym","snow"], gym:"legs"} */
-var TRAINLOG = (stored.train && typeof stored.train === "object" && !Array.isArray(stored.train)) ? stored.train : {};
+function validDate(x){ return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && isoDate(parseDate(x)) === x; }
+function addDays(date, n){ var d = parseDate(date); d.setDate(d.getDate() + n); return isoDate(d); }
+function weekday(date){ return (parseDate(date).getDay() + 6) % 7; }
+function mondayOf(date){ return addDays(date, -weekday(date)); }
+var START = validDate(stored.start) ? stored.start : isoDate(MONDAY);
+var TESTS = [];
+/* Allenamenti segnati, per data: {sp:["gym","snow"], gym:"legs", at:ultima modifica} */
+var TRAINLOG = {};
 function dayDate(i){ var d = new Date(MONDAY); d.setDate(MONDAY.getDate() + i); return isoDate(d); }
 function trainFor(i){ var t = TRAINLOG[dayDate(i)]; return t && Array.isArray(t.sp) && t.sp.length ? t : null; }
 function toggleTrain(i, k){
@@ -2757,12 +2843,10 @@ function toggleTrain(i, k){
   var j = t.sp.indexOf(k);
   if (j >= 0) t.sp.splice(j, 1); else t.sp.push(k);
   t.sp.sort(function(a, b){ return TRAIN_SP.indexOf(a) - TRAIN_SP.indexOf(b); });
-  if (t.sp.length) TRAINLOG[key] = t; else delete TRAINLOG[key];
-  var lim = new Date(MONDAY); lim.setDate(lim.getDate() - 7); lim = isoDate(lim);
-  Object.keys(TRAINLOG).forEach(function(x){ if (x < lim) delete TRAINLOG[x]; });
+  t.at = Date.now(); TRAINLOG[key] = t;
   save();
 }
-function setGym(i, g){ var t = TRAINLOG[dayDate(i)]; if (!t) return; t.gym = g; save(); }
+function setGym(i, g){ var t = TRAINLOG[dayDate(i)]; if (!t) return; t.gym = g; t.at = Date.now(); save(); }
 function dayPlan(i){ var k = PLANS[S.days][i], tr = trainFor(i); return {key:k || (tr ? "R" : null), train:tr}; }
 var BLOCKS = [
   {name:"Base", color:"#0e8a8f", desc:"Impari gli esercizi e costruisci l'abitudine."},
@@ -2775,11 +2859,10 @@ function pathInfo(){
   return {week:w, cw:cw, cycle:Math.floor((w - 1) / 12) + 1, block:cw <= 4 ? 1 : cw <= 8 ? 2 : 3, test:cw === 1 || cw === 5 || cw === 9};
 }
 var PATH = pathInfo();
-if (!stored.start || (stored.rev || 1) < REV) save();
 function shiftPath(weeks){
   var d = parseDate(START); d.setDate(d.getDate() + 7*weeks);
   if (d > MONDAY) d = new Date(MONDAY);
-  START = isoDate(d); PATH = pathInfo(); save();
+  START = isoDate(d); PATH = pathInfo(); saveSettings();
   renderControls(); renderWeek();
 }
 function effHold(){ return progHold(S.hold, PATH); }
@@ -2832,16 +2915,365 @@ function testSummary(){
   if (first.r.reach !== undefined && last.r.reach !== undefined) bits.push("mani verso le punte " + fmtNum(last.r.reach - first.r.reach) + " cm");
   return "Dal primo test" + (bits.length ? ": " + bits.join("; ") + "." : ".") + " Prove superate: " + pf.p + " su " + pf.n + " allora, " + pl.p + " su " + pl.n + " adesso.";
 }
-function doneList(){ return DONE[WEEK_KEY] || []; }
-function isDone(i){ return doneList().indexOf(i) >= 0; }
-function setDone(i, v){
-  var arr = doneList().filter(function(x){ return x !== i; });
-  if (v) arr.push(i);
-  DONE = {}; DONE[WEEK_KEY] = arr; /* tiene solo la settimana in corso */
-  save();
+/* ---------- Diario: quello che hai fatto, per data ----------
+   LOG["2026-12-23"] = {at, m, x, u}: at = ultima modifica, m = sessione del giorno, x = sessioni extra, u = timbro tolto a mano.
+   Una sessione = {k:modello, ok:1 se conta, ex:esercizi fatti, of:previsti, min:minuti, did:[fatti, solo se ne manca qualcuno], tr:[allenamento], g:parte in palestra, t0:inizio}.
+   Nessuna voce si cancella da sola: il pass mostra la settimana in corso, il diario tiene tutto. */
+var LOG = {}, CUR = null, CURAT = 0, OLD = 0, REC = 0, DRAFT = null;
+function num(v, max){ v = Math.round(+v); return v > 0 && isFinite(v) ? Math.min(v, max) : 0; }
+function when(v){ return typeof v === "number" && isFinite(v) && v > 0 ? v : 0; }
+function cleanSess(o){
+  if (!isObj(o) || !has(TEMPLATES, o.k)) return null;
+  var r = {k:o.k, ok:o.ok ? 1 : 0};
+  if (num(o.of, 99)){ r.ex = num(o.ex, 99); r.of = num(o.of, 99); r.min = num(o.min, 999); }
+  if (Array.isArray(o.did)) r.did = o.did.filter(function(id){ return has(EX, id); });
+  if (Array.isArray(o.tr) && o.tr.length){ r.tr = o.tr.filter(function(k){ return TRAIN_SP.indexOf(k) >= 0; }); if (has(GYM_NAME, o.g)) r.g = o.g; }
+  if (when(o.t0)) r.t0 = o.t0;
+  return r;
+}
+function cleanEntry(o){
+  if (!isObj(o)) return null;
+  var r = {at:when(o.at)}, m = cleanSess(o.m), u = cleanSess(o.u), x = Array.isArray(o.x) ? o.x.map(cleanSess).filter(Boolean) : [];
+  if (m) r.m = m;
+  if (u) r.u = u;
+  if (x.length) r.x = x;
+  return r;
+}
+function cleanTest(o){
+  if (!isObj(o) || !validDate(o.date) || !isObj(o.r)) return null;
+  var r = {};
+  Object.keys(TEST_KEYS).forEach(function(t){ TEST_KEYS[t].forEach(function(k){ if (typeof o.r[k] === "number" && isFinite(o.r[k])) r[k] = o.r[k]; }); });
+  return {date:o.date, week:num(o.week, 9999), r:r, at:when(o.at)};
+}
+function cleanTrain(o){
+  if (!isObj(o) || !Array.isArray(o.sp)) return null;
+  return {sp:o.sp.filter(function(k){ return TRAIN_SP.indexOf(k) >= 0; }), gym:has(GYM_NAME, o.gym) ? o.gym : "full", at:when(o.at)};
+}
+function cleanCur(o){
+  if (!isObj(o) || !validDate(o.date) || !has(TEMPLATES, o.key) || HOLD_STEPS.indexOf(o.hold) < 0 || !Array.isArray(o.items) || !o.items.length) return null;
+  if (!o.items.every(function(it){ return isObj(it) && has(EX, it.id) && it.sets >= 1 && it.sets <= 3; })) return null;
+  return {date:o.date, day:typeof o.day === "number" && o.day >= 0 && o.day < 7 ? o.day : null, key:o.key, tr:Array.isArray(o.tr) ? o.tr.filter(function(k){ return TRAIN_SP.indexOf(k) >= 0; }) : [], g:has(GYM_NAME, o.g) ? o.g : "full",
+    items:o.items.map(function(it){ return {id:it.id, sets:Math.round(it.sets), roll:!!it.roll, pnf:!!it.pnf, post:!!it.post}; }),
+    hold:o.hold, tight:o.tight === "sx" || o.tight === "dx" ? o.tight : "none", i:num(o.i, 999), got:Array.isArray(o.got) ? o.got.map(function(g){ return Math.min(1, Math.max(0, +g || 0)); }) : [], act:when(o.act), base:cleanSess(o.base), t0:when(o.t0)};
+}
+/* Unisce un'altra copia dei dati (un'altra finestra, il tuo account): per ogni data, test e impostazione vince la modifica più recente */
+function mergeState(o){
+  var ch = false, sat = typeof o.sat === "number" ? o.sat : isObj(o.settings) ? 2 : 0;
+  if (isObj(o.settings) && sat > SAT){
+    S = cleanSettings(o.settings); SAT = sat;
+    if (validDate(o.start)) START = o.start;
+    PATH = pathInfo(); ch = true;
+  }
+  if (isObj(o.log)) Object.keys(o.log).forEach(function(d){
+    var e = validDate(d) ? cleanEntry(o.log[d]) : null;
+    if (e && (!LOG[d] || e.at > LOG[d].at)){ LOG[d] = e; ch = true; }
+  });
+  if (Array.isArray(o.tests)) o.tests.forEach(function(x){
+    var e = cleanTest(x); if (!e) return;
+    for (var i = 0; i < TESTS.length; i++) if (mondayOf(TESTS[i].date) === mondayOf(e.date)){
+      if (e.at > (TESTS[i].at || 0)){ TESTS[i] = e; ch = true; }
+      return;
+    }
+    TESTS.push(e); ch = true;
+  });
+  TESTS.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  if (isObj(o.train)) Object.keys(o.train).forEach(function(d){
+    var e = validDate(d) ? cleanTrain(o.train[d]) : null;
+    if (e && (!TRAINLOG[d] || e.at > (TRAINLOG[d].at || 0))){ TRAINLOG[d] = e; ch = true; }
+  });
+  if (when(o.curAt) > CURAT){ CUR = cleanCur(o.cur); CURAT = o.curAt; ch = true; }
+  if (o.old && !OLD){ OLD = 1; ch = true; }
+  if (o.rec && !REC){ REC = 1; ch = true; }
+  return ch;
+}
+function readAll(){ return Object.assign({}, readKey(KEY), readKey(LKEY)); }
+function writeLocal(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify({settings:S, rev:REV, start:START, sat:SAT, tests:TESTS, train:TRAINLOG}));
+    localStorage.setItem(LKEY, JSON.stringify({v:1, log:LOG, cur:CUR, curAt:CURAT, old:OLD, rec:REC, draft:DRAFT}));
+    STORE_OK = true;
+  } catch(e){ STORE_OK = false; }
+}
+/* Prima rilegge quello che c'è: una finestra rimasta aperta da ieri non deve cancellare la sessione fatta in un'altra */
+function save(now){ mergeState(readAll()); writeLocal(); Cloud.push(now); }
+function saveSettings(){ SAT = Date.now(); save(); }
+/* Versione precedente: teneva solo i giorni fatti di una settimana, {"2026-W52":[0,1]} */
+function importDone(done){
+  if (!isObj(done)) return;
+  Object.keys(done).forEach(function(k){
+    var p = /^(\d{4})-W(\d{1,2})$/.exec(k);
+    if (!p || !Array.isArray(done[k])) return;
+    var mon = addDays(mondayOf(p[1] + "-01-04"), (p[2] - 1)*7);
+    done[k].forEach(function(i){
+      if (!(i >= 0 && i < 7)) return;
+      var d = addDays(mon, i);
+      if (!LOG[d]) LOG[d] = {at:1, m:{k:planKey(d), ok:1}};
+    });
+  });
+}
+mergeState(Object.assign({}, stored, kept));
+importDone(stored.done);
+if (stored.settings && (stored.rev || 1) < 4) OLD = 1;
+if (isObj(kept.draft) && validDate(kept.draft.m) && isObj(kept.draft.r)) DRAFT = {m:kept.draft.m, r:(cleanTest({date:kept.draft.m, r:kept.draft.r}) || {r:{}}).r};
+
+function planKey(date){ return PLANS[S.days][weekday(date)] || "R"; }
+function okOn(date){ var e = LOG[date]; return !!(e && e.m && e.m.ok); }
+function isDone(i){ return okOn(dayDate(i)); }
+function pct(m){ return Math.max(12, Math.round(100*(m.ex || 0)/(m.of || 1))); }
+/* Sessione cominciata ma sotto la metà: percentuale per il disegno a spicchio, 0 se non c'è */
+function partOf(date){ var e = LOG[date]; return e && e.m && !e.m.ok && e.m.ex ? pct(e.m) : 0; }
+function markDay(date, v){
+  var e = LOG[date] || (LOG[date] = {at:0});
+  if (v){ e.m = e.m || e.u || {k:planKey(date)}; e.m.ok = 1; delete e.u; }
+  else if (e.m && e.m.of && e.m.ex*2 < e.m.of) e.m.ok = 0; /* torna una sessione a metà, com'era */
+  else if (e.m){ e.u = e.m; delete e.m; }
+  e.at = Date.now(); save(true);
+}
+function setDone(i, v){ markDay(dayDate(i), v); }
+/* Giorni di fila: oggi può ancora arrivare, i giorni liberi non interrompono */
+function streak(){
+  var d = isoDate(NOW), n = 0;
+  if (!okOn(d)) d = addDays(d, -1);
+  for (var k = 0; k < 4000; k++, d = addDays(d, -1)){
+    if (okOn(d)) n++;
+    else if (PLANS[S.days][weekday(d)]) break;
+  }
+  return n;
+}
+function diaryStats(){
+  var n = 0, min = 0;
+  Object.keys(LOG).forEach(function(d){
+    var e = LOG[d];
+    if (e.m && e.m.ok) n++;
+    [e.m].concat(e.x || []).forEach(function(s){ if (s) min += s.min || 0; });
+  });
+  return {n:n, min:min, run:streak()};
 }
 
-var UI = {tab:"week", sel:{type:"day", day:TODAY}, area:"all", sport:"all", session:null, lastFocus:null};
+/* ---------- Registrazione della sessione ---------- */
+function metaFor(day, s){
+  var isDay = typeof day === "number", date = isDay ? dayDate(day) : isoDate(NOW), e = LOG[date];
+  return {day:isDay ? day : null, date:date, key:s.key, tr:s.train ? s.train.sp.slice() : [], g:s.train ? s.train.gym || "full" : "full", t0:Date.now(), base:isDay && e ? cleanSess(e.m) : null};
+}
+/* Sessione rifatta nello stesso giorno: resta il risultato migliore, i minuti si sommano */
+function joinSess(a, b){
+  var r = Object.assign({}, (b.ex || 0) >= (a.ex || 0) ? b : a);
+  r.min = (a.min || 0) + (b.min || 0); r.ok = a.ok || b.ok ? 1 : 0;
+  return r;
+}
+/* Salva la sessione in corso: a ogni passo, quando chiudi e quando l'app va in background. Il giorno conta da metà esercizi in su */
+function track(end){
+  var M = PL.meta;
+  if (!M || !M.key || !PL.steps.length) return;
+  var now = Date.now(), ids = doneIds(), act = PL.act + (PL.finished ? 0 : stepMs());
+  if (end || ids.length){
+    var r = {k:M.key, ok:end || ids.length*2 >= PL.nEx ? 1 : 0, ex:ids.length, of:PL.nEx, min:Math.round(act/60000), t0:M.t0};
+    if (ids.length < PL.nEx) r.did = ids;
+    if (M.tr.length){ r.tr = M.tr; if (M.tr.indexOf("gym") >= 0) r.g = M.g; }
+    var e = Object.assign({}, LOG[M.date]);
+    if (M.day !== null){ e.m = M.base ? joinSess(M.base, r) : r; delete e.u; }
+    else e.x = (e.x || []).filter(function(o){ return o.t0 !== M.t0; }).concat(r);
+    e.at = now; LOG[M.date] = e;
+  }
+  CUR = end || (!ids.length && PL.steps[PL.i].idx === 0) ? null
+    : {date:M.date, day:M.day, key:M.key, tr:M.tr, g:M.g, items:PL.sess.items, hold:PL.sess.hold, tight:PL.sess.tight, i:PL.i, got:PL.steps.map(function(st, j){ return Math.round((PL.got[j] || 0)*100)/100; }), act:Math.round(act), base:M.base, t0:M.t0};
+  CURAT = now;
+  save(end);
+}
+/* Sessione lasciata a metà per il giorno, o l'extra, che stai guardando */
+function curFor(sel){
+  if (!CUR) return null;
+  if (sel.type === "day") return CUR.day === sel.day && CUR.date === dayDate(sel.day) ? CUR : null;
+  return CUR.day === null && CUR.key === sel.key && CUR.date === isoDate(NOW) ? CUR : null;
+}
+/* Esercizi già fatti nella sessione che stai guardando, per la spunta nell'elenco */
+function didToday(sel, items){
+  var e = LOG[sel.type === "day" ? dayDate(sel.day) : isoDate(NOW)];
+  var m = !e ? null : sel.type === "day" ? e.m : (e.x || []).filter(function(o){ return o.k === sel.key; }).pop();
+  if (!m || !m.of) return [];
+  return m.did || (m.ex === m.of && items.length === m.of ? items.map(function(it){ return it.id; }) : []);
+}
+function resumeBox(c, n){
+  var steps = buildSteps(c), st = steps[Math.min(c.i, steps.length - 1)], tot = c.items.length;
+  return '<div class="resume"><div><b>Ti eri fermato all\'esercizio '+(st.idx + 1)+' di '+tot+'</b>'+esc(EX[st.ex].name)+'.'+(n ? (n === 1 ? ' Quello già fatto è salvato.' : ' I '+n+' già fatti sono salvati.') : '')+'</div>'
+    + '<div class="rbar" aria-hidden="true"><i style="width:'+Math.round(100*n/tot)+'%"></i></div></div>';
+}
+
+/* ---------- Il giorno cambia anche con l'app aperta ---------- */
+/* Ridisegna tutto, mai sotto il timer: quello lo fa closePlayer */
+function refresh(){
+  PATH = pathInfo();
+  if (!$("#player").hidden) return;
+  renderControls(); renderWeek();
+  if (UI.tab === "diary") renderDiary();
+  if (UI.tab === "lib") renderLib();
+}
+function syncClock(){
+  var d = new Date();
+  if (isoDate(d) === isoDate(NOW) || !$("#player").hidden) return false;
+  var old = TODAY, mon = isoDate(MONDAY), onToday = UI.cday === isoDate(NOW);
+  setClock(d);
+  if (UI.sel.type === "day" && (UI.sel.day === old || isoDate(MONDAY) !== mon)) UI.sel = {type:"day", day:TODAY};
+  if (onToday){ UI.cday = isoDate(NOW); UI.cal = UI.cday.slice(0, 7); }
+  refresh();
+  return true;
+}
+/* L'app torna in primo piano: un timer dimenticato da più di 2 ore si chiude (i progressi restano), poi si aggiorna il giorno */
+function wakeUp(){
+  if (!$("#player").hidden){
+    var idle = Date.now() - PL.seen;
+    if (PL.finished ? isoDate(new Date()) !== isoDate(NOW) : idle > IDLE_MS){ PL.t0 += idle; closePlayer(); }
+    else if (PL.running){ requestWake(); loop(); }
+  }
+  syncClock(); Cloud.pull();
+}
+
+/* ---------- Copia nel tuo account, quando l'app è aperta dentro Claude ----------
+   Un solo documento privato, data/users/<id>/stato. Sul sito e nell'app installata non c'è: lì i dati restano sul dispositivo. */
+function canon(x){
+  if (Array.isArray(x)) return "[" + x.map(canon).join(",") + "]";
+  if (isObj(x)) return "{" + Object.keys(x).filter(function(k){ return x[k] !== undefined; }).sort().map(function(k){ return JSON.stringify(k) + ":" + canon(x[k]); }).join(",") + "}";
+  return JSON.stringify(x === undefined ? null : x);
+}
+function payload(){ return {v:1, settings:S, start:START, sat:SAT, tests:TESTS, train:TRAINLOG, log:LOG, cur:CUR, curAt:CURAT, old:OLD, rec:REC}; }
+var Cloud = {
+  doc:null, state:"off", busy:0, timer:null, read:0, sent:null,
+  set:function(s){ if (this.state === s) return; this.state = s; if ($("#player").hidden){ renderPass(); if (UI.tab === "diary") renderDiary(); } },
+  init:function(){
+    var self = this;
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    self.set("wait");
+    setTimeout(function(){ if (self.state === "wait") self.set("err"); }, 12000);
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function(r){
+      return r[0] && r[1] ? Promise.resolve(r[1].id()).then(function(id){ if (id) self.doc = r[0].doc("data/users/" + id + "/stato"); }) : null;
+    }).then(function(){ if (self.doc) self.pull(true); else self.set("none"); }, function(){ self.set("none"); });
+  },
+  fail:function(err){
+    var c = err && err.code;
+    this.busy = 0;
+    this.set(["revoked","not_granted","capability_disabled","capability_removed"].indexOf(c) >= 0 ? "none" : "err");
+  },
+  /* Legge la copia, la unisce a quella del dispositivo e rimanda il risultato se è diverso */
+  pull:function(force){
+    var self = this, now = Date.now();
+    if (!self.doc || self.state === "none" || now - self.busy < 30000 || (!force && now - self.read < 60000)) return;
+    self.busy = self.read = now;
+    self.doc.get().then(function(snap){
+      var far = snap.exists ? snap.data() : null;
+      self.busy = 0; self.sent = far ? canon(far) : null;
+      var ch = far ? mergeState(far) : false;
+      if (ch){ writeLocal(); $("#timePanel").open = false; }
+      self.set("ok");
+      if (ch) refresh();
+      self.push(true);
+    }).catch(function(e){ self.fail(e); });
+  },
+  /* Una scrittura alla volta e solo se è cambiato qualcosa; durante il timer al massimo una ogni 15 secondi */
+  push:function(now){
+    var self = this;
+    if (!self.doc || self.state !== "ok") return;
+    if (self.timer && !now) return;
+    clearTimeout(self.timer);
+    self.timer = setTimeout(function(){ self.timer = null; self.flush(); }, now ? 60 : $("#player").hidden ? 1000 : 15000);
+  },
+  flush:function(){
+    var self = this, body, c;
+    if (Date.now() - self.busy < 30000){ self.push(); return; }
+    body = JSON.parse(JSON.stringify(payload())); c = canon(body);
+    if (c === self.sent) return;
+    self.busy = Date.now();
+    self.doc.set(body).then(function(){ self.busy = 0; self.sent = c; if (canon(payload()) !== c) self.push(); }).catch(function(e){ self.fail(e); });
+  }
+};
+function savedSomewhere(){ return STORE_OK || Cloud.state === "ok"; }
+
+/* ---------- Render: diario ---------- */
+var MONTHS = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+function dayMonth(date){ var d = parseDate(date); return d.getDate() + " " + MONTHS[d.getMonth()]; }
+function monthAdd(ym, n){ var p = ym.split("-"), d = new Date(+p[0], +p[1] - 1 + n, 1); return isoDate(d).slice(0, 7); }
+function sessName(m){ return m.tr && m.tr.length ? trainTitle({sp:m.tr, gym:m.g || "full"}) : m.k === "R" ? "Sessione libera" : TEMPLATES[m.k].name; }
+function sessMeta(m){ return m.of ? m.ex + " di " + m.of + " esercizi" + (m.min ? " · " + m.min + " min" : "") : "Segnata come fatta"; }
+/* Chi arriva dalla versione che teneva solo la settimana in corso può segnare in un colpo i giorni dall'inizio del percorso a ieri */
+function recoverable(){
+  if (!OLD || REC || START >= isoDate(MONDAY)) return [];
+  var out = [], today = isoDate(NOW);
+  for (var d = START, n = 0; d < today && n < 400; d = addDays(d, 1), n++) if (PLANS[S.days][weekday(d)] && !(LOG[d] && (LOG[d].m || LOG[d].u))) out.push(d);
+  return out;
+}
+function recoverAll(){
+  var l = recoverable(), now = Date.now();
+  l.forEach(function(d){ LOG[d] = Object.assign({}, LOG[d], {at:now, m:{k:planKey(d), ok:1}}); });
+  REC = 1; UI.undo = l;
+  save(true); renderPass(); renderSession(); renderDiary();
+}
+function recoverUndo(){
+  var now = Date.now();
+  (UI.undo || []).forEach(function(d){ var e = LOG[d]; if (e && e.m && !e.m.of){ delete e.m; e.at = now; } });
+  UI.undo = null;
+  save(true); renderPass(); renderSession(); renderDiary();
+}
+/* Piede del pass: a colpo d'occhio, quello che l'app si ricorda */
+function passFoot(){
+  var st = diaryStats(), txt, bad = !savedSomewhere() && Cloud.state !== "wait";
+  if (bad) txt = '<b>Questo browser non salva i dati</b>';
+  else if (recoverable().length) txt = '<b>Recupera i giorni passati</b> dal '+dayMonth(START);
+  else if (st.n) txt = (st.run > 1 ? '<b>'+st.run+'</b> di fila · ' : '')+'<b>'+st.n+'</b> '+(st.n === 1 ? 'sessione' : 'sessioni')+' in tutto';
+  else txt = 'Ancora nessuna sessione salvata';
+  return '<button class="pass-foot'+(bad ? ' alert' : '')+'" data-tab="diary"><span>'+txt+'</span><span class="go">Diario ›</span></button>';
+}
+function storeNote(){
+  var c = Cloud.state, bad = !savedSomewhere() && c !== "wait";
+  return '<p class="dnote'+(bad ? ' alert' : '')+'">'+(bad ? 'Questo browser non salva i dati: quando chiudi l\'app il diario si svuota. Aprila fuori dalla navigazione in incognito e controlla che i dati dei siti non siano bloccati.'
+    : c === "ok" ? 'Salvato nel tuo account Claude: ritrovi il diario su ogni dispositivo in cui apri l\'app da Claude.'
+    : c === "wait" ? 'Salvato su questo dispositivo. Mi sto collegando al tuo account Claude…'
+    : c === "err" ? 'Salvato su questo dispositivo. Il tuo account Claude ora non risponde: riprovo quando riapri l\'app.'
+    : 'Salvato su questo dispositivo. Se cancelli i dati del browser per questa app, il diario si svuota.')+'</p>';
+}
+function calMove(n){
+  var now = isoDate(NOW), ym = monthAdd(UI.cal, n);
+  if (ym > now.slice(0, 7)) return;
+  UI.cal = ym;
+  UI.cday = ym === now.slice(0, 7) ? now : addDays(monthAdd(ym, 1) + "-01", -1);
+  renderDiary();
+}
+function calendar(){
+  var ym = UI.cal, first = ym + "-01", today = isoDate(NOW), pad = weekday(first), len = parseDate(addDays(monthAdd(ym, 1) + "-01", -1)).getDate(), html = "";
+  var from = Object.keys(LOG).concat(START).sort()[0].slice(0, 7), p = ym.split("-");
+  for (var i = 0; i < pad; i++) html += '<span></span>';
+  for (var n = 1; n <= len; n++){
+    var d = ym + "-" + String(n).padStart(2, "0"), wd = (pad + n - 1) % 7, e = LOG[d] || {}, ok = okOn(d), pt = ok ? 0 : partOf(d), x = !!(e.x && e.x.length);
+    /* i giorni fatti di fila si toccano: la catena si vede */
+    var jl = ok && wd > 0 && n > 1 && okOn(addDays(d, -1)), jr = ok && wd < 6 && n < len && okOn(addDays(d, 1));
+    html += '<button class="cd'+(ok ? " ok" : pt ? " half" : "")+(jl ? " jl" : "")+(jr ? " jr" : "")+(x ? " xtra" : "")+(d === today ? " now" : "")+'" data-date="'+d+'"'+(d > today && !ok ? " disabled" : "")+' aria-pressed="'+(d === UI.cday)+'"'
+      + (pt ? ' style="--p:'+pt+'%"' : '')+' aria-label="'+fmtDay(parseDate(d))+(ok ? ", fatta" : pt ? ", a metà" : "")+(x ? ", sessione extra" : "")+(d === today ? ", oggi" : "")+'"><span>'+n+'</span></button>';
+  }
+  return '<div class="cal-head"><button class="iconbtn txt" data-act="cal-prev" aria-label="Mese precedente"'+(ym <= from ? " disabled" : "")+'>‹</button><h2>'+MONTHS[+p[1] - 1]+' '+p[0]+'</h2>'
+    + '<button class="iconbtn txt" data-act="cal-next" aria-label="Mese successivo"'+(ym >= today.slice(0, 7) ? " disabled" : "")+'>›</button></div>'
+    + '<div class="cal">'+DAYS_SHORT.map(function(x){ return '<i aria-hidden="true">'+x.charAt(0)+'</i>'; }).join("")+html+'</div>'
+    + '<div class="cal-key" aria-hidden="true"><span><u></u>fatta</span><span><u class="h"></u>meno di metà</span><span><u class="x"></u>sessione extra</span></div>';
+}
+function dayBox(date){
+  var e = LOG[date] || {}, m = e.m, tr = TRAINLOG[date], today = isoDate(NOW), t = fmtDay(parseDate(date));
+  var row = function(cls, ic, name, meta, p){ return '<div class="dd-row"><i class="'+cls+'"'+(p ? ' style="--p:'+p+'%"' : '')+' aria-hidden="true">'+ic+'</i><div><b>'+esc(name)+'</b><span>'+esc(meta)+'</span></div></div>'; };
+  var rows = m ? row(m.ok ? "ok" : "half", m.ok ? CHECK : "", sessName(m), sessMeta(m), m.ok ? 0 : pct(m)) : "";
+  (e.x || []).forEach(function(s){ rows += row(s.ok ? "ok" : "half", s.ok ? CHECK : "", sessName(s), "Extra · " + sessMeta(s), s.ok ? 0 : pct(s)); });
+  if (tr && tr.sp.length) rows += row("", icon(tr.sp[0]), "Allenamento", listIt(tr.sp.map(function(k){ return SPORTS[k].name.toLowerCase() + (k === "gym" ? " (" + GYM_NAME[tr.gym || "full"] + ")" : ""); })));
+  if (!m) rows = '<p class="dnote">'+(date === today ? "La sessione di oggi non è ancora fatta." : "Nessuna sessione registrata.")+'</p>' + rows;
+  return '<div class="dd-box" aria-live="polite"><h4>'+t.charAt(0).toUpperCase()+t.slice(1)+(date === today ? " · oggi" : "")+'</h4>'+rows
+    + '<button class="btn secondary" data-act="mark">'+(m && m.ok ? "Togli il timbro" : "Segna come fatta")+'</button></div>';
+}
+function renderDiary(){
+  var st = diaryStats(), gaps = recoverable(), h = st.min >= 100, html = "";
+  if (gaps.length) html += '<article class="dcard rec"><h3>Recupera i giorni passati</h3><p>Finora l\'app teneva solo la settimana in corso. Se hai fatto le sessioni ogni giorno dal '+dayMonth(START)+', segnale tutte insieme: poi dal calendario togli quelle saltate.</p>'
+    + '<div class="actions"><button class="btn primary" data-act="rec-all">Segna '+(gaps.length === 1 ? 'il giorno' : 'tutti i '+gaps.length+' giorni')+'</button><button class="btn secondary" data-act="rec-skip">Scelgo io</button></div></article>';
+  else if (UI.undo && UI.undo.length) html += '<p class="dnote" role="status">Segnati '+UI.undo.length+' giorni. Tocca un giorno nel calendario per togliere quelli saltati. <button class="linkbtn" data-act="rec-undo">Annulla</button></p>';
+  html += '<div class="stats"><div class="stat"><b>'+st.n+'</b><span>'+(st.n === 1 ? "sessione" : "sessioni")+'</span></div><div class="stat"><b>'+st.run+'</b><span>'+(S.days !== 7 ? "di fila" : st.run === 1 ? "giorno di fila" : "giorni di fila")+'</span></div>'
+    + '<div class="stat"><b>'+(h ? (st.min/60).toLocaleString("it-IT", {maximumFractionDigits:1}) : st.min)+'</b><span>'+(h ? "ore con il timer" : "min con il timer")+'</span></div></div>'
+    + '<section class="dcard" aria-label="Calendario">'+calendar()+dayBox(UI.cday)+'</section>' + storeNote();
+  $("#diary").innerHTML = html;
+}
+
+var UI = {tab:"week", sel:{type:"day", day:TODAY}, area:"all", sport:"all", session:null, lastFocus:null, cal:isoDate(NOW).slice(0, 7), cday:isoDate(NOW), undo:null, testOpen:false};
 
 /* ---------- Utilità ---------- */
 function $(s){ return document.querySelector(s); }
@@ -2899,15 +3331,15 @@ function renderPass(){
   for (var i = 0; i < 7; i++){
     var dp = dayPlan(i), k = dp.key, T = k ? TEMPLATES[k] : null;
     var d = new Date(MONDAY); d.setDate(MONDAY.getDate() + i);
-    var dn = isDone(i) && !!T;
+    var dn = isDone(i) && !!T, pt = T && !dn ? partOf(dayDate(i)) : 0;
     if (T){ planned++; if (dn) done++; }
     var sel = UI.sel.type === "day" && UI.sel.day === i;
     var code = dp.train ? '<span class="code tr">' + icon(dp.train.sp[0]) + (dp.train.sp.length > 1 ? "+" : "") + '</span>' : '<span class="code">'+(T ? T.short : "—")+'</span>';
-    html += '<button class="day'+(i === TODAY ? " today" : "")+(dn ? " done" : "")+(T ? "" : " rest")+'" data-day="'+i+'" aria-pressed="'+sel+'" style="--tc:'+(T ? T.color : "var(--ink-2)")+'" aria-label="'+DAYS[i]+" "+d.getDate()+(T ? ", "+(dp.train ? trainTitle(dp.train) : T.name) : ", riposo")+(dn ? ", fatto" : "")+'">'
+    html += '<button class="day'+(i === TODAY ? " today" : "")+(dn ? " done" : pt ? " part" : "")+(T ? "" : " rest")+'" data-day="'+i+'" aria-pressed="'+sel+'" style="--tc:'+(T ? T.color : "var(--ink-2)")+(pt ? ";--p:"+pt+"%" : "")+'" aria-label="'+DAYS[i]+" "+d.getDate()+(T ? ", "+(dp.train ? trainTitle(dp.train) : T.name) : ", riposo")+(dn ? ", fatto" : pt ? ", a metà" : "")+'">'
       + '<span class="dn">'+DAYS_SHORT[i]+'</span><span class="dd">'+d.getDate()+'</span>'
       + code + '<span class="hole">'+(dn ? CHECK : "")+'</span></button>';
   }
-  $("#pass").innerHTML = '<div class="pass-head"><span>Pass sett. '+WK.week+'</span><span><b>'+done+'/'+planned+'</b> timbri</span></div><div class="pass-days">'+html+'</div>';
+  $("#pass").innerHTML = '<div class="pass-head"><span>Pass sett. '+WK.week+'</span><span><b>'+done+'/'+planned+'</b> timbri</span></div><div class="pass-days">'+html+'</div>' + passFoot();
   $("#heroStat").innerHTML = '<b>'+done+'<small>/'+planned+'</small></b><span>sessioni<br>questa settimana</span>';
 }
 /* Oggi: ti sei allenato? e postura ogni giorno */
@@ -2918,7 +3350,7 @@ function todayBox(day, tr){
   var chips = TRAIN_SP.map(function(k){ return '<button class="chip" data-train="'+k+'" aria-pressed="'+(sp.indexOf(k) >= 0)+'">'+icon(k)+SPORTS[k].name+'</button>'; }).join("");
   var sub = sp.indexOf("gym") >= 0 ? '<div class="tsub" role="group" aria-label="Cosa hai allenato in palestra"><span>In palestra:</span>'
     + GYM_PARTS.map(function(g){ return '<button class="chip sm" data-gym="'+g[0]+'" aria-pressed="'+((tr.gym || "full") === g[0])+'">'+g[1]+'</button>'; }).join("") + '</div>' : "";
-  return '<div class="today"><div class="today-q" id="tq">'+q+'</div><div class="chips wrap" role="group" aria-labelledby="tq">'+chips+'</div>'+sub
+  return '<div class="tbox"><div class="tbox-q" id="tq">'+q+'</div><div class="chips wrap" role="group" aria-labelledby="tq">'+chips+'</div>'+sub
     + '<label class="switch" for="optPosture"><input type="checkbox" id="optPosture"'+(S.posture ? " checked" : "")+'><span>Postura ogni giorno<small>3–4 esercizi in più a rotazione: petto, scapole, collo e core.</small></span></label></div>';
 }
 function trainDesc(s, T){
@@ -2930,7 +3362,7 @@ function renderSession(){
   var el = $("#session");
   var key, day = null, tr = null;
   if (UI.sel.type === "day"){ day = UI.sel.day; tr = trainFor(day); key = PLANS[S.days][day] || (tr ? "R" : null); } else { key = UI.sel.key; }
-  var tbox = day !== null ? todayBox(day, tr) : "";
+  var tbox = day !== null ? todayBox(day, tr) : "", cur = curFor(UI.sel);
   UI.postSession = null;
   if (!key){
     UI.session = null;
@@ -2946,12 +3378,14 @@ function renderSession(){
   }
   var T = TEMPLATES[key], s = buildSession(key, S, day !== null ? {train:tr, postureDay:S.posture ? day : null} : null);
   UI.session = s; UI.sessionDay = day;
+  var didIds = didToday(UI.sel, cur ? cur.items : s.items);
   el.style.setProperty("--tc", T.color);
   var allMove = s.items.every(function(it){ return EX[it.id].kind !== "statico"; });
   var eyebrow = day !== null ? DAYS[day] + (day === TODAY ? " · oggi" : "") + " · " + BLOCKS[s.block - 1].name + (s.train ? " · adattata" : "") : "Sessione extra";
   var rows = s.items.map(function(it, n){
     var ex = EX[it.id];
-    return '<li><button class="exrow" data-ex="'+ex.id+'"><span class="thumb" style="--ac:'+AREA_COLOR[ex.area]+'"><span class="num">'+(n+1)+'</span>'+fig(ex.id, "")+'</span>'
+    var ok = didIds.indexOf(ex.id) >= 0;
+    return '<li><button class="exrow'+(ok ? " did" : "")+'" data-ex="'+ex.id+'"><span class="thumb" style="--ac:'+AREA_COLOR[ex.area]+'"><span class="num"'+(ok ? ' role="img" aria-label="fatto"' : '')+'>'+(ok ? CHECK : n+1)+'</span>'+fig(ex.id, "")+'</span>'
       + '<span><span class="exname">'+esc(ex.name)+'</span><span class="exdose">'+doseText(it, s.hold)+(it.post ? ' · <span class="dose-post">postura</span>' : '')+(activeWarn(ex) ? ' · <span class="dose-note">nota per te</span>' : '')+'</span></span>'
       + '<span class="kind '+ex.kind+'">'+KIND_LABEL[ex.kind]+'</span></button></li>';
   }).join("");
@@ -2965,7 +3399,7 @@ function renderSession(){
   if (s.train) notes += '<p class="note">Sessione adattata all\'allenamento. Se non ti sei allenato, togli la scelta in «'+(day === TODAY ? 'Oggi ti sei allenato?' : 'Ti alleni?')+'»: torna la sessione prevista.</p>';
   else if (s.omitted > 0) notes += '<p class="note">Con '+s.minutes+' minuti restano i '+(s.items.length - (s.rollCount || 0) - (s.postCount || 0))+' esercizi più importanti di oggi. Altri '+s.omitted+' entrano con più tempo o tenute più brevi.</p>';
   notes += '<p class="note">Ordine pensato per cambiare posizione il meno possibile.</p>';
-  var doneBtn = day !== null ? '<button class="btn secondary" data-act="toggle-done" aria-pressed="'+isDone(day)+'">'+(isDone(day) ? CHECK + "Fatta" : "Segna come fatta")+'</button>' : "";
+  var doneBtn = day !== null ? '<button class="btn secondary" data-act="toggle-done" aria-pressed="'+isDone(day)+'">'+(isDone(day) ? CHECK + "Fatta" : cur ? "Segna fatta" : "Segna come fatta")+'</button>' : "";
   var guard = (S.shoulder || S.groin) ? '<button class="guard" data-act="show-cautions">'+SHIELD+'Versione protetta: '+cautionLabel()+'</button>' : '';
   var first = EX[s.items[0].id];
   el.innerHTML = '<figure class="session-art" style="margin:0">'+fig(first.id, "Primo esercizio: "+first.name, true)+'<figcaption>Si parte con: '+esc(first.name)+'</figcaption></figure>'
@@ -2973,7 +3407,8 @@ function renderSession(){
     + (day === null ? '<div class="sports">'+T.sports.map(sportChip).join("")+'</div>' : '')+guard+tbox+'</div>'
     + '<div class="stats"><div class="stat"><b>'+fmtMin(s.seconds)+'</b><span>minuti</span></div><div class="stat"><b>'+s.items.length+'</b><span>esercizi</span></div>'
     + '<div class="stat"><b>'+(allMove ? exDur({kind:"dinamico"}, s.hold, false) : s.hold)+' s</b><span>'+(allMove ? "per esercizio" : "per tenuta")+'</span></div></div>'
-    + '<div class="actions"><button class="btn primary" data-act="start">'+PLAY+'Avvia sessione</button>'+doneBtn+'</div>'
+    + (cur ? resumeBox(cur, didIds.length) + '<div class="actions"><button class="btn primary" data-act="resume">'+PLAY+'Riprendi</button><button class="btn secondary" data-act="start">Da capo</button>'+doneBtn+'</div>'
+      : '<div class="actions"><button class="btn primary" data-act="start">'+PLAY+'Avvia sessione</button>'+doneBtn+'</div>')
     + '<ol class="exlist">'+rows+'</ol>' + notes;
 }
 function renderExtras(){
@@ -3035,8 +3470,9 @@ function renderPath(){
   var next = P.block < 3 ? BLOCKS[P.block].name : "riparte il ciclo, con tenute un livello più lunghe";
   var desc = '<b>'+B.name+'.</b> '+B.desc+' Tenute da '+effHold()+' s. Da '+fmtDay(nd)+': '+next+'.';
   var done = testThisWeek(), summ = testSummary(), test = "";
+  var dr = draftNow(), nd6 = dr ? passCount(dr).n : 0;
   if (P.test && !done){
-    test = '<div class="path-test"><div><b>Test di mobilità</b><span>6 prove, 5 minuti: '+(P.cw === 1 && P.cycle === 1 ? "misura da dove parti" : "misura i progressi del blocco")+'.</span></div><button class="btn primary" data-act="open-test">Fai il test</button></div>';
+    test = '<div class="path-test"><div><b>Test di mobilità</b><span>'+(nd6 ? (nd6 === 1 ? "1 prova su 6 già inserita" : nd6+" prove su 6 già inserite") : "6 prove, 5 minuti: "+(P.cw === 1 && P.cycle === 1 ? "misura da dove parti" : "misura i progressi del blocco"))+'.</span></div><button class="btn primary" data-act="open-test">'+(nd6 ? "Continua" : "Fai il test")+'</button></div>';
   } else if (done){
     test = '<div class="path-test done"><div><b>Test fatto '+CHECK.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px;color:var(--sea)"')+'</b><span>'+esc(summ)+'</span></div><button class="linkbtn" data-act="open-test">Rivedi</button></div>';
   } else if (TESTS.length){
@@ -3087,7 +3523,7 @@ function mountTestFigs(){
 function openTest(){
   UI.lastFocus = document.activeElement;
   stopTestFigs();
-  var cur = testThisWeek(), prev = testBefore(), r = cur ? cur.r : {};
+  var cur = testThisWeek(), prev = testBefore(), r = draftNow() || (cur ? cur.r : {});
   var rows = TEST_LIST.map(function(t, i){
     return '<div class="trow"><h4><span class="tno" aria-hidden="true">'+(i + 1)+'</span>'+esc(t.name)+'</h4>'
       + '<div class="tfig"><div data-tfig="'+i+'"></div></div><p>'+esc(t.how)+'</p>'+testInputs(t, r)
@@ -3098,13 +3534,14 @@ function openTest(){
     + '<p class="hint">Fallo sempre nello stesso modo e nello stesso momento, per esempio prima della sessione: così i numeri sono confrontabili. Lascia vuoto quello che non riesci a misurare. Nei disegni, in rosso la zona che il test mette alla prova.</p>'
     + '<div class="tests">'+rows+'</div>'
     + '<button class="btn primary" data-act="test-save">Salva i risultati</button></div>';
-  $("#sheet").hidden = false;
+  $("#sheet").hidden = false; UI.testOpen = true;
   mountTestFigs();
   document.body.classList.add("noscroll");
   var c = $(".sheet-close"); if (c) c.focus();
   $("#sheetPanel").scrollTop = 0;
 }
-function saveTest(){
+function draftNow(){ return DRAFT && DRAFT.m === isoDate(MONDAY) && Object.keys(DRAFT.r).length ? DRAFT.r : null; }
+function readTest(){
   var r = {};
   ["kwDx","kwSx","reach"].forEach(function(key){
     var el = document.getElementById("t_" + key); if (!el || el.value === "") return;
@@ -3114,8 +3551,13 @@ function saveTest(){
   ["thomasDx","thomasSx","squat","braccia","rotDx","rotSx"].forEach(function(key){
     var el = document.querySelector('input[name="t_'+key+'"]:checked'); if (el) r[key] = +el.value;
   });
+  return r;
+}
+function saveTest(){
+  var r = readTest();
+  DRAFT = null; UI.testOpen = false;
   if (Object.keys(r).length){
-    var cur = testThisWeek(), entry = {date:isoDate(NOW), week:PATH.week, r:r};
+    var cur = testThisWeek(), entry = {date:isoDate(NOW), week:PATH.week, r:r, at:Date.now()};
     if (cur) TESTS[TESTS.indexOf(cur)] = entry; else TESTS.push(entry);
     TESTS.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     save();
@@ -3220,6 +3662,7 @@ function closeSheet(){
   stopTestFigs();
   $("#sheet").hidden = true;
   if ($("#player").hidden) document.body.classList.remove("noscroll");
+  if (UI.testOpen){ UI.testOpen = false; renderPath(); }
   if (UI.lastFocus && UI.lastFocus.focus) try { UI.lastFocus.focus(); } catch(e){}
 }
 
@@ -3279,7 +3722,8 @@ function releaseWake(){ try { if (WAKE) WAKE.release(); } catch(e){} WAKE = null
 
 /* ---------- Timer guidato ---------- */
 var CIRC = 2*Math.PI*52;
-var PL = {steps:[], i:0, cur:0, remain:0, endAt:0, running:false, timer:null, lastWhole:null, halfDone:false, pnfPh:"in", meta:null, prefix:[], totalMs:0, nEx:0, finished:false};
+var SLEEP_MS = 5*60000, IDLE_MS = 2*3600000;
+var PL = {sess:null, got:[], act:0, t0:0, seen:0, steps:[], i:0, cur:0, remain:0, endAt:0, running:false, timer:null, lastWhole:null, halfDone:false, pnfPh:"in", meta:null, prefix:[], totalMs:0, nEx:0, finished:false};
 var PNF_START = 15, PNF_CYCLE = 15, PNF_PUSH = 5;
 function pnfPhase(el, dur){
   if (el < PNF_START) return "in";
@@ -3302,41 +3746,76 @@ function buildSteps(s){
   });
   return steps;
 }
-function startSession(s, meta){
+/* from = sessione lasciata a metà: riparte dall'inizio dell'esercizio in cui ti eri fermato */
+function startSession(s, meta, from){
   closeSheet();
   ensureAudio(); requestWake();
   PL.steps = buildSteps(s); PL.meta = meta || {}; PL.nEx = s.items.length; PL.finished = false;
   PL.prefix = []; var acc = 0;
   PL.steps.forEach(function(st){ PL.prefix.push(acc); acc += st.dur*1000; });
   PL.totalMs = acc;
+  PL.sess = {items:s.items, hold:s.hold, tight:s.tight};
+  PL.got = from ? from.got.slice() : []; PL.act = from ? from.act : 0; PL.seen = Date.now();
+  var at = from && from.i < PL.steps.length ? from.i : 0;
+  while (at > 0 && PL.steps[at].type !== "prep") at--;
   $("#plMain").hidden = false; $("#plDone").hidden = true;
   $("#player").hidden = false; document.body.classList.add("noscroll");
   renderSoundBtn();
-  goStep(0, true);
+  goStep(at, true);
   PL.running = true; PL.endAt = performance.now() + PL.remain; renderPlay(); loop();
   var b = $("#plPlay"); if (b) b.focus();
 }
 function goStep(i, initial){
   PL.i = i; var st = PL.steps[i];
+  PL.t0 = PL.seen = Date.now();
   PL.cur = st.dur*1000; PL.remain = PL.cur; PL.halfDone = false; PL.pnfPh = "in"; PL.lastWhole = Math.ceil(PL.remain/1000);
   if (PL.running) PL.endAt = performance.now() + PL.remain;
   renderStep(); renderTick(); cue(st);
+  if (!initial) track();
 }
 function loop(){
   clearTimeout(PL.timer);
   if (!PL.running) return;
+  /* Telefono bloccato o altra app per più di 5 minuti: il timer si ferma dov'eri, non dà per fatti esercizi che non hai seguito */
+  var gap = Date.now() - PL.seen;
+  if (gap > SLEEP_MS){ PL.t0 += gap; PL.running = false; PL.seen = Date.now(); renderTick(); renderPlay(); track(); return; }
   var now = performance.now();
+  PL.seen = Date.now();
   PL.remain = PL.endAt - now;
   if (PL.remain <= 0){
+    leaveStep();
     var over = -PL.remain, i = PL.i + 1;
-    while (i < PL.steps.length && over >= PL.steps[i].dur*1000){ over -= PL.steps[i].dur*1000; i++; }
+    while (i < PL.steps.length && over >= PL.steps[i].dur*1000){ over -= PL.steps[i].dur*1000; PL.act += PL.steps[i].dur*1000; if (PL.steps[i].type === "hold") PL.got[i] = 1; i++; }
     if (i >= PL.steps.length){ finish(); return; }
-    PL.i = i; var st = PL.steps[i];
+    PL.i = i; PL.t0 = Date.now(); var st = PL.steps[i];
     PL.cur = st.dur*1000; PL.remain = PL.cur - over; PL.endAt = now + PL.remain; PL.halfDone = false; PL.pnfPh = "in"; PL.lastWhole = Math.ceil(PL.remain/1000);
-    renderStep(); cue(st);
+    renderStep(); cue(st); track();
   }
   renderTick();
   PL.timer = setTimeout(loop, 100);
+}
+/* Quanto è durato il passo in corso, in ms */
+function stepMs(){
+  var left = PL.running ? PL.endAt - performance.now() : PL.remain;
+  return Math.min(PL.cur, Math.max(0, PL.cur - Math.max(0, left)));
+}
+/* Quota di tenuta fatta in questo passo: conta anche il tempo in pausa, se segui il tuo ritmo e poi vai avanti */
+function stepGot(){ return Math.min(1, Math.max(stepMs(), Date.now() - PL.t0) / (PL.steps[PL.i].dur*1000)); }
+function leaveStep(){
+  PL.act += stepMs();
+  if (PL.steps[PL.i].type === "hold") PL.got[PL.i] = Math.max(PL.got[PL.i] || 0, stepGot());
+}
+/* Esercizi fatti: almeno metà del tempo di tenuta previsto, su tutte le serie e i lati */
+function doneIds(){
+  var sum = {}, cnt = {}, ids = [];
+  PL.steps.forEach(function(st, i){
+    if (st.type !== "hold") return;
+    var g = PL.got[i] || 0;
+    if (i === PL.i && !PL.finished) g = Math.max(g, stepGot());
+    cnt[st.idx] = (cnt[st.idx] || 0) + 1; sum[st.idx] = (sum[st.idx] || 0) + g;
+  });
+  PL.sess.items.forEach(function(it, n){ if (cnt[n] && sum[n]/cnt[n] >= 0.5) ids.push(it.id); });
+  return ids;
 }
 function cue(st){
   var ex = EX[st.ex];
@@ -3454,13 +3933,14 @@ function renderSoundBtn(){
 function togglePlay(){
   if (PL.finished) return;
   if (PL.running){ PL.running = false; PL.remain = Math.max(0, PL.endAt - performance.now()); clearTimeout(PL.timer); Voice.stop(); }
-  else { ensureAudio(); PL.running = true; PL.endAt = performance.now() + PL.remain; loop(); }
+  else { ensureAudio(); PL.running = true; PL.seen = Date.now(); PL.endAt = performance.now() + PL.remain; loop(); }
   renderPlay();
 }
-function nextStep(){ if (PL.finished) return; if (PL.i >= PL.steps.length - 1) finish(); else goStep(PL.i + 1); }
+function nextStep(){ if (PL.finished) return; leaveStep(); if (PL.i >= PL.steps.length - 1) finish(); else goStep(PL.i + 1); }
 function prevStep(){
   if (PL.finished) return;
   var elapsed = PL.cur - PL.remain;
+  leaveStep();
   if (elapsed > 2500 || PL.i === 0) goStep(PL.i); else goStep(PL.i - 1);
 }
 function addTime(){
@@ -3479,13 +3959,16 @@ function finish(){
   clearTimeout(PL.timer); PL.running = false; PL.finished = true; releaseWake();
   tone(784, 160); tone(988, 160, 0.18); tone(1318, 320, 0.36); buzz([120, 80, 200]);
   Voice.say("Sessione completata. Ottimo lavoro.");
-  var day = PL.meta.day, isDay = typeof day === "number";
-  if (isDay){ setDone(day, true); }
+  var day = PL.meta.day, isDay = typeof day === "number", ids = doneIds();
+  track(true);
+  var run = isDay ? streak() : 0;
   $("#plBar").style.width = "100%";
   $("#plCount").textContent = "Fatto";
   $("#plMain").hidden = true; $("#plDone").hidden = false; $("#player").className = "player ph-done";
-  $("#plDoneTxt").textContent = isDay ? DAYS[day] + " timbrato nel pass settimanale." : "Ottimo lavoro.";
-  var wk = weekStamps(), stats = [[PL.nEx, PL.nEx === 1 ? "esercizio" : "esercizi"], [fmtMin(PL.totalMs/1000), "minuti"]];
+  $("#plDoneTxt").textContent = !PL.meta.key ? "Ottimo lavoro."
+    : !savedSomewhere() ? "Attenzione: questo browser non sta salvando i dati. Apri il Diario per sapere cosa fare."
+    : (isDay ? DAYS[day] + " timbrato e salvato nel diario." : "Salvata nel diario.") + (run > 1 ? " " + run + (S.days === 7 ? "\u00a0giorni" : "\u00a0sessioni") + " di fila." : "");
+  var wk = weekStamps(), stats = [[ids.length < PL.nEx ? ids.length + "<small>/" + PL.nEx + "</small>" : PL.nEx, PL.nEx === 1 ? "esercizio" : "esercizi"], [fmtMin(PL.act/1000), "minuti"]];
   if (isDay) stats.push([wk.done + "<small>/" + wk.planned + "</small>", "timbri"]);
   var ds = $("#plDoneStats");
   ds.style.setProperty("--n", stats.length);
@@ -3502,24 +3985,28 @@ function finish(){
   var c = $("#plDone .btn"); if (c) c.focus();
 }
 function closePlayer(){
+  if (!PL.finished) track();
   clearTimeout(PL.timer); PL.running = false; releaseWake(); Voice.stop();
   FigAnim.stop($("#plFig"));
   $("#player").hidden = true; document.body.classList.remove("noscroll");
-  renderWeek();
+  if (!syncClock()) refresh();
+  Cloud.push(true);
 }
 
 /* ---------- Eventi ---------- */
 function setTab(t){
   UI.tab = t;
-  ["week","lib","guide"].forEach(function(x){
+  ["week","diary","lib","guide"].forEach(function(x){
     $("#view-" + x).hidden = x !== t;
     $("#tab-" + x).setAttribute("aria-selected", String(x === t));
   });
   if (t === "lib") renderLib();
+  if (t === "diary"){ UI.cal = isoDate(NOW).slice(0, 7); UI.cday = isoDate(NOW); renderDiary(); }
+  else UI.undo = null;
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-act],[data-day],[data-quick],[data-ex],[data-tab],[data-area],[data-sport],[data-train],[data-gym]");
+  var t = e.target.closest("[data-act],[data-day],[data-quick],[data-ex],[data-tab],[data-area],[data-sport],[data-train],[data-gym],[data-date]");
   if (!t){
     if (e.target.id === "sheet") closeSheet();
     return;
@@ -3537,6 +4024,7 @@ document.addEventListener("click", function(e){
     setGym(UI.sel.day, gk); renderSession(); refocus('[data-gym="' + gk + '"]');
     return;
   }
+  if (t.dataset.date){ UI.cday = t.dataset.date; renderDiary(); refocus('[data-date="' + UI.cday + '"]'); return; }
   if (t.dataset.day !== undefined){ UI.sel = {type:"day", day:+t.dataset.day}; renderPass(); renderSession(); renderExtras(); return; }
   if (t.dataset.quick){
     UI.sel = {type:"quick", key:t.dataset.quick}; renderPass(); renderSession(); renderExtras();
@@ -3547,8 +4035,14 @@ document.addEventListener("click", function(e){
   if (t.dataset.area){ UI.area = t.dataset.area; renderLib(); return; }
   if (t.dataset.sport){ UI.sport = t.dataset.sport; renderLib(); return; }
   switch (t.dataset.act){
-    case "start": if (UI.session) startSession(UI.session, {day:UI.sel.type === "day" ? UI.sel.day : null}); break;
-    case "start-post": if (UI.postSession) startSession(UI.postSession, {day:null}); break;
+    case "start": if (UI.session) startSession(UI.session, metaFor(UI.sel.type === "day" ? UI.sel.day : null, UI.session)); break;
+    case "start-post": if (UI.postSession) startSession(UI.postSession, metaFor(null, UI.postSession)); break;
+    case "resume": var cr = curFor(UI.sel); if (cr) startSession(cr, cr, cr); break;
+    case "cal-prev": case "cal-next": calMove(t.dataset.act === "cal-prev" ? -1 : 1); refocus('[data-act="' + t.dataset.act + '"]'); break;
+    case "mark": markDay(UI.cday, !okOn(UI.cday)); renderPass(); renderSession(); renderDiary(); refocus('[data-act="mark"]'); break;
+    case "rec-all": recoverAll(); break;
+    case "rec-skip": REC = 1; save(); renderPass(); renderDiary(); break;
+    case "rec-undo": recoverUndo(); break;
     case "sheet-phase": UI.sheetManual = true; clearTimeout(UI.sheetAuto); sheetPhase(+t.dataset.phase); break;
     case "start-one":
       var id = t.dataset.id;
@@ -3562,29 +4056,32 @@ document.addEventListener("click", function(e){
     case "test-save": saveTest(); break;
     case "path-prev": if (PATH.week > 1) shiftPath(1); break;
     case "path-next": shiftPath(-1); break;
-    case "path-reset": START = isoDate(MONDAY); PATH = pathInfo(); save(); renderControls(); renderWeek(); break;
+    case "path-reset": START = isoDate(MONDAY); PATH = pathInfo(); saveSettings(); renderControls(); renderWeek(); break;
     case "show-cautions": setTab("guide"); break;
-    case "set-plan": S.days = +t.dataset.days; S.minutes = +t.dataset.min; save(); renderControls(); renderWeek(); break;
+    case "set-plan": S.days = +t.dataset.days; S.minutes = +t.dataset.min; saveSettings(); renderControls(); renderWeek(); break;
     case "pl-close": closePlayer(); break;
     case "pl-toggle": togglePlay(); break;
     case "pl-next": nextStep(); break;
     case "pl-prev": prevStep(); break;
     case "pl-more": addTime(); break;
-    case "pl-sound": S.sound = !S.sound; save(); renderSoundBtn(); $("#optSound").checked = S.sound; if (S.sound) ensureAudio(); break;
+    case "pl-sound": S.sound = !S.sound; saveSettings(); renderSoundBtn(); $("#optSound").checked = S.sound; if (S.sound) ensureAudio(); break;
   }
+});
+document.addEventListener("input", function(e){
+  if (UI.testOpen && /^t_/.test(e.target.id || "")){ DRAFT = {m:isoDate(MONDAY), r:readTest()}; save(); }
 });
 document.addEventListener("change", function(e){
   var el = e.target;
-  if (el.name === "days" || el.name === "minutes" || el.name === "hold"){ S[el.name] = +el.value; save(); renderTimeVal(); renderWeek(); }
-  else if (el.name === "tight"){ S.tight = el.value; save(); renderTimeVal(); renderWeek(); }
+  if (el.name === "days" || el.name === "minutes" || el.name === "hold"){ S[el.name] = +el.value; saveSettings(); renderTimeVal(); renderWeek(); }
+  else if (el.name === "tight"){ S.tight = el.value; saveSettings(); renderTimeVal(); renderWeek(); }
   else if (el.id === "optShoulder" || el.id === "optGroin"){
-    S[el.id === "optShoulder" ? "shoulder" : "groin"] = el.checked; save(); renderTimeVal(); renderWeek();
+    S[el.id === "optShoulder" ? "shoulder" : "groin"] = el.checked; saveSettings(); renderTimeVal(); renderWeek();
     if (UI.tab === "lib") renderLib();
   }
-  else if (el.id === "optRoller"){ S.roller = el.checked; save(); renderTimeVal(); renderWeek(); }
-  else if (el.id === "optPosture"){ S.posture = el.checked; save(); renderTimeVal(); renderSession(); refocus("#optPosture"); }
-  else if (el.id === "optSound"){ S.sound = el.checked; save(); if (S.sound) ensureAudio(); }
-  else if (el.id === "optVoice"){ S.voice = el.checked; save(); if (S.voice) Voice.say("Guida vocale attiva."); }
+  else if (el.id === "optRoller"){ S.roller = el.checked; saveSettings(); renderTimeVal(); renderWeek(); }
+  else if (el.id === "optPosture"){ S.posture = el.checked; saveSettings(); renderTimeVal(); renderSession(); refocus("#optPosture"); }
+  else if (el.id === "optSound"){ S.sound = el.checked; saveSettings(); if (S.sound) ensureAudio(); }
+  else if (el.id === "optVoice"){ S.voice = el.checked; saveSettings(); if (S.voice) Voice.say("Guida vocale attiva."); }
 });
 document.addEventListener("keydown", function(e){
   if (!$("#player").hidden){
@@ -3598,25 +4095,44 @@ document.addEventListener("keydown", function(e){
 });
 window.addEventListener("resize", function(){ if (!$("#player").hidden && !$("#plMain").hidden) fitName(); });
 document.addEventListener("visibilitychange", function(){
-  if (document.visibilityState === "visible" && !$("#player").hidden && PL.running){ requestWake(); loop(); }
+  if (document.visibilityState === "visible"){ wakeUp(); return; }
+  if (!$("#player").hidden && !PL.finished) track();
+  Cloud.push(true);
 });
+window.addEventListener("pagehide", function(){ if (!$("#player").hidden && !PL.finished) track(); });
+window.addEventListener("pageshow", wakeUp);
+window.addEventListener("focus", wakeUp);
+setInterval(function(){ if (document.visibilityState === "visible") syncClock(); }, 30000);
+/* Un'altra finestra della stessa app ha salvato qualcosa */
+window.addEventListener("storage", function(e){ if ((e.key === KEY || e.key === LKEY) && mergeState(readAll())) refresh(); });
 
 /* ---------- Avvio ---------- */
+if (!stored.start || (stored.rev || 1) < REV) save(); /* converte i dati della versione precedente */
 Voice.init();
 if (stored.settings) $("#timePanel").open = false;
 renderControls();
 renderWeek();
+Cloud.init();
+/* Chiede al browser di non cancellare questi dati quando lo spazio scarseggia */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); } catch(e){}
 })();
 </script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
-  /* Quando arriva una versione nuova dell'app, ricarica una volta (mai durante una sessione in corso) */
-  var hadController = !!navigator.serviceWorker.controller, reloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", function(){
+  /* Quando arriva una versione nuova dell'app, ricarica una volta (mai durante una sessione in corso).
+     L'app può restare aperta per giorni: quando torna in primo piano cerca la versione nuova, al massimo una volta l'ora */
+  var hadController = !!navigator.serviceWorker.controller, reloaded = false, fresh = false, reg = null, checked = Date.now();
+  var swap = function(){
     var pl = document.getElementById("player");
-    if (!hadController || reloaded || (pl && !pl.hidden)) return;
+    if (!fresh || reloaded || (pl && !pl.hidden)) return;
     reloaded = true; location.reload();
+  };
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").then(function(r){ reg = r; }).catch(function(){}); });
+  navigator.serviceWorker.addEventListener("controllerchange", function(){ if (hadController){ fresh = true; swap(); } });
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState !== "visible") return;
+    swap();
+    if (reg && Date.now() - checked > 36e5){ checked = Date.now(); reg.update().catch(function(){}); }
   });
 }
 </script>
